@@ -1,71 +1,19 @@
-# restore.ps1 - puts the osu! settings from this repo onto a (new) PC.
-# Install osu! stable and lazer and start each once first, then close them.
-# Run:  powershell -ExecutionPolicy Bypass -File .\restore.ps1
-# Different install folders? e.g.  .\restore.ps1 -OsuStable "D:\osu!" -OsuLazer "$env:APPDATA\osu"
+# restore.ps1 - runs every part's restore. Windows goes first so winget can
+# reinstall your apps (osu!, Discord, ...) before their settings are restored.
+# Double-click restore.cmd (it asks for administrator rights).
 
-param(
-    [string]$OsuStable = "G:\osu!",
-    [string]$OsuLazer  = "G:\osu-lazer"
-)
+$Parts = "windows", "tablet", "osu"
+$failed = @()
 
-$ErrorActionPreference = "Stop"
-$Repo = $PSScriptRoot
-
-if (Get-Process -Name "osu!", "osu!lazer", "osu" -ErrorAction SilentlyContinue) {
-    throw "Close osu! (stable and lazer) before restoring, or it will overwrite the files."
-}
-
-$stamp = Get-Date -Format "yyyyMMdd-HHmmss"
-function Backup-Existing($Path) {
-    # keeps a copy of whatever was there before, just in case
-    if (Test-Path -LiteralPath $Path) { Copy-Item -LiteralPath $Path -Destination "$Path.before-restore-$stamp" -Force }
-}
-
-# ================= osu! stable =================
-$StableSrc = Join-Path $Repo "osu\stable"
-if ((Test-Path -LiteralPath $StableSrc) -and (Test-Path -LiteralPath $OsuStable)) {
-    $cfgDst = Join-Path $OsuStable "osu!.$env:USERNAME.cfg"
-    Backup-Existing $cfgDst
-    Copy-Item -LiteralPath (Join-Path $StableSrc "osu!.user.cfg") -Destination $cfgDst -Force
-    Write-Host "stable config -> osu!.$env:USERNAME.cfg"
-
-    foreach ($f in "collection.db", "scores.db") {
-        $dst = Join-Path $OsuStable $f
-        Backup-Existing $dst
-        Copy-Item -LiteralPath (Join-Path $StableSrc $f) -Destination $dst -Force
-        Write-Host "stable $f"
-    }
-
-    # /E = add/overwrite skins, never delete other skins already there
-    $SkinDst = Join-Path $OsuStable "Skins"
-    robocopy (Join-Path $StableSrc "skins") "$SkinDst" /E /NFL /NDL /NJH /NJS /NP | Out-Null
-    if ($LASTEXITCODE -ge 8) { throw "robocopy failed copying skins" }
-    Write-Host "stable skins"
-} else {
-    Write-Warning "Skipped stable: $OsuStable not found."
-}
-
-# ================= osu! lazer =================
-$LazerSrc = Join-Path $Repo "osu\lazer"
-if ((Test-Path -LiteralPath $LazerSrc) -and (Test-Path -LiteralPath $OsuLazer)) {
-    foreach ($f in "framework.ini", "game.ini", "input.json", "tournament.ini") {
-        $src = Join-Path $LazerSrc $f
-        if (Test-Path -LiteralPath $src) {
-            $dst = Join-Path $OsuLazer $f
-            Backup-Existing $dst
-            Copy-Item -LiteralPath $src -Destination $dst -Force
-            Write-Host "lazer $f"
-        }
-    }
-    $tour = Join-Path $LazerSrc "tournaments"
-    if (Test-Path -LiteralPath $tour) {
-        robocopy "$tour" (Join-Path $OsuLazer "tournaments") /E /NFL /NDL /NJH /NJS /NP | Out-Null
-        if ($LASTEXITCODE -ge 8) { throw "robocopy failed copying tournaments" }
-        Write-Host "lazer tournaments/"
-    }
-} else {
-    Write-Warning "Skipped lazer: $OsuLazer not found."
+foreach ($p in $Parts) {
+    $script = Join-Path $PSScriptRoot "$p\restore.ps1"
+    if (-not (Test-Path -LiteralPath $script)) { continue }
+    Write-Host ""
+    Write-Host "=== $p ===" -ForegroundColor Cyan
+    try { & $script } catch { Write-Host "ERROR: $_" -ForegroundColor Red; $failed += $p }
 }
 
 Write-Host ""
-Write-Host "Done. Log in again in both clients (passwords are not stored in the repo)." -ForegroundColor Green
+if ($failed) { Write-Host "Finished with errors in: $($failed -join ', ')" -ForegroundColor Red }
+else { Write-Host "Done." -ForegroundColor Green }
+Write-Host "GPU settings are manual - see gpu\README.md"

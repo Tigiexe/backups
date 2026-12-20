@@ -1,33 +1,33 @@
-# pc-setup
+# backups
 
-My settings for setting up a new PC. **Keep this repo private.**
+All my settings for windows/games are backed up here.
 
-## osu!
+| Folder | What's in it |
+|---|---|
+| `osu/` | osu! stable + lazer: configs, collections, scores, DSCE Tigi skins, tournament client |
+| `windows/` | installed apps list, mouse/keyboard, Explorer/taskbar, dark mode, power plan, wallpaper, fonts |
+| `tablet/` | OpenTabletDriver settings, presets and plugins |
+| `gpu/` | NVIDIA profiles (manual export, see `gpu/README.md`) |
 
-| What | Where it comes from | In the repo |
-|---|---|---|
-| Stable config (keybinds, sensitivity, resolution, skin…) | `G:\osu!\osu!.<windows user>.cfg` | `osu/stable/osu!.user.cfg` (password removed) |
-| Collections, local scores | `G:\osu!\collection.db`, `scores.db` | `osu/stable/` |
-| Skins (all DSCE Tigi versions) | `G:\osu!\Skins\` | `osu/stable/skins/` |
-| Lazer settings | `G:\osu-lazer\game.ini`, `framework.ini`, `input.json` | `osu/lazer/` (login token removed) |
-| Tournament client | `G:\osu-lazer\tournaments\`, `tournament.ini` | `osu/lazer/tournaments/` |
+Each folder has its own README saying where every file goes, if you ever need to do it by hand.
 
-Not backed up: Songs, replays, screenshots, `osu!.db`, and lazer's `client.realm`.
-
-### Back up
-1. Close osu!.
+## Back up
+1. Close osu! and OpenTabletDriver.
 2. Double-click `backup.cmd`.
-3. Commit and push.
+3. Push:
+   ```
+   git add -A
+   git commit -m "update"
+   git push
+   ```
 
-To back up another skin, add its folder name to `$SkinPatterns` at the top of `backup.ps1`.
+To back up another osu! skin, add its folder name to `$SkinPatterns` at the top of `osu/backup.ps1`.
 
-### Restore on a new PC
-1. Install osu! stable and lazer, start each once, then close them.
-   (Lazer: Settings → Maintenance → change folder location, if you want it on `G:\osu-lazer` again.)
-2. Clone this repo.
-3. `powershell -ExecutionPolicy Bypass -File .\restore.ps1`
-   (use `-OsuStable` / `-OsuLazer` if the folders are somewhere else)
-4. Log in again in both clients.
-5. Lazer keybinds, skins and collections: Settings → Maintenance → **Import from stable**.
-   (Lazer keybinds are stored in `client.realm`, not in a file, so set any lazer-only binds again.)
-6. Maps for the collections: download them with Collection Manager or osu!collector.
+## Restore on a new PC
+1. On GitHub: **Code → Download ZIP** (no login needed), and unzip it.
+2. Download OpenTabletDriver and unzip it into `Documents\drivers` (see `tablet/README.md`).
+3. Double-click `restore.cmd` (it asks for admin rights). It restores Windows settings, offers to reinstall all your apps with winget, then restores the tablet and osu! settings.
+   osu! has to be installed and started once before its part works, so if winget only just installed it, start it once and run `restore.cmd` again.
+4. Log in again in both osu! clients. In lazer: Settings → Maintenance → **Import from stable** (skins, collections, scores).
+5. Import NVIDIA profiles (see `gpu/README.md`).
+6. Sign out and back in so the mouse and keyboard settings apply.

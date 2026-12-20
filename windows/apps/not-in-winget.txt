@@ -1,0 +1,119 @@
+﻿AMD Chipset Software
+Android Studio
+Apache NetBeans version 28
+APP Center
+Assassin's Creed II
+AV1 Video Extension
+AVC Encoder Video Extension
+BakkesMod version 3.0
+Battlestate Games Launcher 15.2.0.4683
+Brave
+Brawlhalla
+Celestial
+chat4osu 0.8.202103241846
+Cisco EAP-FAST Module
+Cisco LEAP Module
+Cisco PEAP Module
+Dev Home
+Discord
+Dispatch
+DZSALauncher version 0.0.5.7
+EasyTune
+EasyTuneEngineService
+English (United States) Local Experience Pack
+Escape from Tarkov
+Exodus
+Fortnite
+Game Speech Window
+Gaming Services
+Golf With Your Friends
+Google disk
+Grand Theft Auto V Legacy
+HEIF Image Extension
+HEVC Video Extensions from Device Manufacturer
+HP Smart
+Ink.Handwriting.en-US.1.0
+Iriun Webcam
+JAMSoftware.TreeSizeFreeContextMenu
+Kingdom Come: Deliverance II
+League of Legends
+Listovi
+Local AI Manager for Microsoft 365
+LTK Manager
+Metro: Last Light Redux
+Microsoft .Net Native Framework Package 2.2
+Microsoft 365 - en-us
+Microsoft Defender
+Microsoft Edge
+Microsoft Edge Game Assist
+Microsoft Ink Handwriting Recognition (en-US)
+Microsoft Store
+Microsoft Visual C++ 2005 Redistributable (x64)
+Microsoft Visual C++ 2008 Redistributable - x86 9.0.30729
+Microsoft Visual C++ 2008 Redistributable - x86 9.0.30729.17
+Microsoft Visual C++ 2012 UWP Desktop Runtime Package
+Microsoft Visual C++ 2013 UWP Desktop Runtime Package
+Microsoft Windows Application Compatibility Fix Database
+Microsoft.Office.ActionsServer
+Mobile devices
+Movies & TV
+MPEG-2 Video Extension
+MSI Afterburner 4.6.6
+NVIDIA App 11.0.9.585
+NVIDIA Control Panel
+NVIDIA FrameView SDK 1.9.12728.38614306
+NVIDIA Graphics Driver 610.88
+NVIDIA HD Audio Driver 1.4.5.7
+OfficePushNotificationsUtility
+OneDrive
+osu! skin mixer version v3.4
+Paint
+Path of Exile 2
+Phone Link
+Photos
+Postman x64 11.81.0
+Power Automate
+qBittorrent
+Raw Image Extension
+Razer Synapse
+Realtek Audio Control
+Realtek Audio Driver
+Realtek Ethernet Controller Driver
+Realtek USB Wireless LAN Driver
+Realtek USB Wireless LAN Utility
+Rewind 0.2.2
+Riot Client
+Riot Vanguard
+Road to Vostok
+ROB RUN
+Rockstar Games SDK
+ROTK Launcher 2.0.11
+SIV
+Store Experience Host
+Teamfight Tactics
+The Binding of Isaac: Rebirth
+This War of Mine
+Udaljena radna povr┼íina Chrome
+VALORANT
+VP9 Video Extensions
+Web Media Extensions
+WebP Image Extension
+Widgets Platform Runtime
+WinAppRuntime.Main.1.8
+WinAppRuntime.Singleton
+Windows Application Compatibility Enhancements
+Windows Calculator
+Windows Camera
+Windows Notepad
+Windows Package Manager Source (winget) V2
+Windows Photo Viewer
+Windows Security
+Windows Web Experience Pack
+WinRAR
+World of Warcraft Classic Era
+wyReferee 8.1.6
+XAMPP
+XBOX
+Xbox Identity Provider
+Xbox Service
+Xbox TCUI
