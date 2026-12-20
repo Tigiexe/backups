@@ -1,0 +1,1483 @@
+{
+  "Ruleset": {
+    "ShortName": "osu",
+    "Name": "osu!",
+    "InstantiationInfo": "osu.Game.Rulesets.Osu.OsuRuleset, osu.Game.Rulesets.Osu",
+    "LastAppliedDifficultyVersion": 20260706,
+    "Available": true
+  },
+  "Matches": [
+    {
+      "ID": 1,
+      "Team1Score": null,
+      "Team2Score": null,
+      "Completed": false,
+      "Losers": false,
+      "PicksBans": [],
+      "Current": false,
+      "Date": "2026-08-31T00:00:00+00:00",
+      "ConditionalMatches": [],
+      "Position": {
+        "Y": 10
+      },
+      "PointsToWin": 5
+    },
+    {
+      "ID": 3,
+      "Team1Score": null,
+      "Team2Score": null,
+      "Completed": false,
+      "Losers": false,
+      "PicksBans": [],
+      "Current": false,
+      "Date": "2026-08-13T17:15:42.7562008+03:00",
+      "ConditionalMatches": [],
+      "Position": {
+        "Y": 110
+      }
+    },
+    {
+      "ID": 5,
+      "Team1Score": null,
+      "Team2Score": null,
+      "Completed": false,
+      "Losers": false,
+      "PicksBans": [],
+      "Current": false,
+      "Date": "2026-08-13T17:15:45.9331895+03:00",
+      "ConditionalMatches": [],
+      "Position": {
+        "Y": 210
+      }
+    },
+    {
+      "ID": 7,
+      "Team1Score": null,
+      "Team2Score": null,
+      "Completed": false,
+      "Losers": false,
+      "PicksBans": [],
+      "Current": false,
+      "Date": "2026-08-13T17:15:48.1312017+03:00",
+      "ConditionalMatches": [],
+      "Position": {
+        "Y": 310
+      }
+    },
+    {
+      "ID": 9,
+      "Team1Score": null,
+      "Team2Score": null,
+      "Completed": false,
+      "Losers": false,
+      "PicksBans": [],
+      "Current": false,
+      "Date": "2026-08-13T17:15:51.1166957+03:00",
+      "ConditionalMatches": [],
+      "Position": {
+        "Y": 410
+      }
+    },
+    {
+      "ID": 15,
+      "Team1Score": null,
+      "Team2Score": null,
+      "Completed": false,
+      "Losers": false,
+      "PicksBans": [],
+      "Current": false,
+      "Date": "2026-08-13T17:15:55.4331807+03:00",
+      "ConditionalMatches": [],
+      "Position": {
+        "Y": 510
+      }
+    },
+    {
+      "ID": 21,
+      "Team1Score": null,
+      "Team2Score": null,
+      "Completed": false,
+      "Losers": false,
+      "PicksBans": [],
+      "Current": false,
+      "Date": "2026-08-13T17:15:57.1217824+03:00",
+      "ConditionalMatches": [],
+      "Position": {
+        "Y": 610
+      }
+    },
+    {
+      "ID": 27,
+      "Team1Score": null,
+      "Team2Score": null,
+      "Completed": false,
+      "Losers": false,
+      "PicksBans": [],
+      "Current": false,
+      "Date": "2026-08-13T17:16:03.5027743+03:00",
+      "ConditionalMatches": [],
+      "Position": {
+        "Y": 710
+      }
+    },
+    {
+      "ID": 2,
+      "Team1Score": null,
+      "Team2Score": null,
+      "Completed": false,
+      "Losers": false,
+      "PicksBans": [],
+      "Current": false,
+      "Date": "2026-09-07T14:13:02+00:00",
+      "ConditionalMatches": [],
+      "Position": {
+        "X": 200,
+        "Y": 60
+      },
+      "PointsToWin": 5
+    },
+    {
+      "ID": 6,
+      "Team1Score": null,
+      "Team2Score": null,
+      "Completed": false,
+      "Losers": false,
+      "PicksBans": [],
+      "Current": false,
+      "Date": "2026-08-13T17:16:40.7958006+03:00",
+      "ConditionalMatches": [],
+      "Position": {
+        "X": 200,
+        "Y": 260
+      }
+    },
+    {
+      "ID": 12,
+      "Team1Score": null,
+      "Team2Score": null,
+      "Completed": false,
+      "Losers": false,
+      "PicksBans": [],
+      "Current": false,
+      "Date": "2026-08-13T17:16:56.4506684+03:00",
+      "ConditionalMatches": [],
+      "Position": {
+        "X": 200,
+        "Y": 460
+      }
+    },
+    {
+      "ID": 24,
+      "Team1Score": null,
+      "Team2Score": null,
+      "Completed": false,
+      "Losers": false,
+      "PicksBans": [],
+      "Current": false,
+      "Date": "2026-08-13T17:17:02.8967371+03:00",
+      "ConditionalMatches": [],
+      "Position": {
+        "X": 200,
+        "Y": 660
+      }
+    },
+    {
+      "ID": 4,
+      "Team1Score": null,
+      "Team2Score": null,
+      "Completed": false,
+      "Losers": false,
+      "PicksBans": [],
+      "Current": false,
+      "Date": "2026-09-14T14:13:03+00:00",
+      "ConditionalMatches": [],
+      "Position": {
+        "X": 400,
+        "Y": 170
+      },
+      "PointsToWin": 6
+    },
+    {
+      "ID": 18,
+      "Team1Score": null,
+      "Team2Score": null,
+      "Completed": false,
+      "Losers": false,
+      "PicksBans": [],
+      "Current": false,
+      "Date": "2026-08-13T17:18:12.035194+03:00",
+      "ConditionalMatches": [],
+      "Position": {
+        "X": 400,
+        "Y": 560
+      }
+    },
+    {
+      "ID": 8,
+      "Team1Score": null,
+      "Team2Score": null,
+      "Completed": false,
+      "Losers": false,
+      "PicksBans": [],
+      "Current": false,
+      "Date": "2026-09-21T14:13:03+00:00",
+      "ConditionalMatches": [],
+      "Position": {
+        "X": 600,
+        "Y": 360
+      },
+      "PointsToWin": 6
+    },
+    {
+      "ID": 30,
+      "Team1Score": null,
+      "Team2Score": null,
+      "Completed": false,
+      "Losers": false,
+      "PicksBans": [],
+      "Current": false,
+      "Date": "2026-09-28T14:13:05+00:00",
+      "ConditionalMatches": [],
+      "Position": {
+        "X": 800,
+        "Y": 760
+      },
+      "PointsToWin": 7
+    },
+    {
+      "ID": 34,
+      "Team1Score": null,
+      "Team2Score": null,
+      "Completed": false,
+      "Losers": false,
+      "PicksBans": [],
+      "Current": false,
+      "Date": "2026-08-13T17:21:32.1771314+03:00",
+      "ConditionalMatches": [],
+      "Position": {
+        "Y": 810
+      }
+    },
+    {
+      "ID": 41,
+      "Team1Score": null,
+      "Team2Score": null,
+      "Completed": false,
+      "Losers": false,
+      "PicksBans": [],
+      "Current": false,
+      "Date": "2026-08-13T17:21:34.7095839+03:00",
+      "ConditionalMatches": [],
+      "Position": {
+        "Y": 910
+      }
+    },
+    {
+      "ID": 47,
+      "Team1Score": null,
+      "Team2Score": null,
+      "Completed": false,
+      "Losers": false,
+      "PicksBans": [],
+      "Current": false,
+      "Date": "2026-08-13T17:21:36.1991074+03:00",
+      "ConditionalMatches": [],
+      "Position": {
+        "Y": 1010
+      }
+    },
+    {
+      "ID": 53,
+      "Team1Score": null,
+      "Team2Score": null,
+      "Completed": false,
+      "Losers": false,
+      "PicksBans": [],
+      "Current": false,
+      "Date": "2026-08-13T17:21:38.2668497+03:00",
+      "ConditionalMatches": [],
+      "Position": {
+        "Y": 1110
+      }
+    },
+    {
+      "ID": 57,
+      "Team1Score": null,
+      "Team2Score": null,
+      "Completed": false,
+      "Losers": false,
+      "PicksBans": [],
+      "Current": false,
+      "Date": "2026-08-13T17:21:41.9303622+03:00",
+      "ConditionalMatches": [],
+      "Position": {
+        "Y": 1210
+      }
+    },
+    {
+      "ID": 59,
+      "Team1Score": null,
+      "Team2Score": null,
+      "Completed": false,
+      "Losers": false,
+      "PicksBans": [],
+      "Current": false,
+      "Date": "2026-08-13T17:21:43.6208569+03:00",
+      "ConditionalMatches": [],
+      "Position": {
+        "Y": 1310
+      }
+    },
+    {
+      "ID": 61,
+      "Team1Score": null,
+      "Team2Score": null,
+      "Completed": false,
+      "Losers": false,
+      "PicksBans": [],
+      "Current": false,
+      "Date": "2026-08-13T17:21:46.339492+03:00",
+      "ConditionalMatches": [],
+      "Position": {
+        "Y": 1410
+      }
+    },
+    {
+      "ID": 63,
+      "Team1Score": null,
+      "Team2Score": null,
+      "Completed": false,
+      "Losers": false,
+      "PicksBans": [],
+      "Current": false,
+      "Date": "2026-08-13T17:21:49.6519764+03:00",
+      "ConditionalMatches": [],
+      "Position": {
+        "Y": 1510
+      }
+    },
+    {
+      "ID": 37,
+      "Team1Score": null,
+      "Team2Score": null,
+      "Completed": false,
+      "Losers": false,
+      "PicksBans": [],
+      "Current": false,
+      "Date": "2026-08-13T17:22:04.5196813+03:00",
+      "ConditionalMatches": [],
+      "Position": {
+        "X": 200,
+        "Y": 860
+      }
+    },
+    {
+      "ID": 50,
+      "Team1Score": null,
+      "Team2Score": null,
+      "Completed": false,
+      "Losers": false,
+      "PicksBans": [],
+      "Current": false,
+      "Date": "2026-08-13T17:22:09.5271897+03:00",
+      "ConditionalMatches": [],
+      "Position": {
+        "X": 200,
+        "Y": 1060
+      }
+    },
+    {
+      "ID": 58,
+      "Team1Score": null,
+      "Team2Score": null,
+      "Completed": false,
+      "Losers": false,
+      "PicksBans": [],
+      "Current": false,
+      "Date": "2026-08-13T17:22:18.6801756+03:00",
+      "ConditionalMatches": [],
+      "Position": {
+        "X": 200,
+        "Y": 1260
+      }
+    },
+    {
+      "ID": 62,
+      "Team1Score": null,
+      "Team2Score": null,
+      "Completed": false,
+      "Losers": false,
+      "PicksBans": [],
+      "Current": false,
+      "Date": "2026-08-13T17:22:25.6321161+03:00",
+      "ConditionalMatches": [],
+      "Position": {
+        "X": 200,
+        "Y": 1460
+      }
+    },
+    {
+      "ID": 44,
+      "Team1Score": null,
+      "Team2Score": null,
+      "Completed": false,
+      "Losers": false,
+      "PicksBans": [],
+      "Current": false,
+      "Date": "2026-08-13T17:22:45.3186351+03:00",
+      "ConditionalMatches": [],
+      "Position": {
+        "X": 400,
+        "Y": 960
+      }
+    },
+    {
+      "ID": 60,
+      "Team1Score": null,
+      "Team2Score": null,
+      "Completed": false,
+      "Losers": false,
+      "PicksBans": [],
+      "Current": false,
+      "Date": "2026-08-13T17:23:03.6790989+03:00",
+      "ConditionalMatches": [],
+      "Position": {
+        "X": 400,
+        "Y": 1360
+      }
+    },
+    {
+      "ID": 56,
+      "Team1Score": null,
+      "Team2Score": null,
+      "Completed": false,
+      "Losers": false,
+      "PicksBans": [],
+      "Current": false,
+      "Date": "2026-08-13T17:23:13.2010235+03:00",
+      "ConditionalMatches": [],
+      "Position": {
+        "X": 600,
+        "Y": 1160
+      }
+    },
+    {
+      "ID": 31,
+      "Team1Score": null,
+      "Team2Score": null,
+      "Completed": false,
+      "Losers": false,
+      "PicksBans": [],
+      "Current": false,
+      "Date": "2026-10-05T14:13:05+00:00",
+      "ConditionalMatches": [],
+      "Position": {
+        "X": 1000,
+        "Y": 760
+      },
+      "PointsToWin": 7
+    },
+    {
+      "ID": 40,
+      "Team1Score": null,
+      "Team2Score": null,
+      "Completed": false,
+      "Losers": false,
+      "PicksBans": [],
+      "Current": false,
+      "Date": "2026-10-05T14:13:05+00:00",
+      "ConditionalMatches": [],
+      "Position": {
+        "X": 1000,
+        "Y": 870
+      },
+      "PointsToWin": 7
+    },
+    {
+      "ID": 32,
+      "Team1Score": null,
+      "Team2Score": null,
+      "Completed": false,
+      "Losers": true,
+      "PicksBans": [],
+      "Current": false,
+      "Date": "2026-10-05T14:13:05+00:00",
+      "ConditionalMatches": [],
+      "Position": {
+        "X": 1200,
+        "Y": 760
+      },
+      "PointsToWin": 7
+    },
+    {
+      "ID": 33,
+      "Team1Score": null,
+      "Team2Score": null,
+      "Completed": false,
+      "Losers": true,
+      "PicksBans": [],
+      "Current": false,
+      "Date": "2026-09-28T14:13:05+00:00",
+      "ConditionalMatches": [],
+      "Position": {
+        "X": 1400,
+        "Y": 760
+      },
+      "PointsToWin": 7
+    },
+    {
+      "ID": 19,
+      "Team1Score": null,
+      "Team2Score": null,
+      "Completed": false,
+      "Losers": true,
+      "PicksBans": [],
+      "Current": false,
+      "Date": "2026-09-28T14:13:05+00:00",
+      "ConditionalMatches": [],
+      "Position": {
+        "X": 1600,
+        "Y": 560
+      },
+      "PointsToWin": 7
+    },
+    {
+      "ID": 45,
+      "Team1Score": null,
+      "Team2Score": null,
+      "Completed": false,
+      "Losers": true,
+      "PicksBans": [],
+      "Current": false,
+      "Date": "2026-09-28T14:13:05+00:00",
+      "ConditionalMatches": [],
+      "Position": {
+        "X": 1600,
+        "Y": 960
+      },
+      "PointsToWin": 7
+    },
+    {
+      "ID": 20,
+      "Team1Score": null,
+      "Team2Score": null,
+      "Completed": false,
+      "Losers": true,
+      "PicksBans": [],
+      "Current": false,
+      "Date": "2026-09-21T14:13:03+00:00",
+      "ConditionalMatches": [],
+      "Position": {
+        "X": 1800,
+        "Y": 560
+      },
+      "PointsToWin": 6
+    },
+    {
+      "ID": 46,
+      "Team1Score": null,
+      "Team2Score": null,
+      "Completed": false,
+      "Losers": true,
+      "PicksBans": [],
+      "Current": false,
+      "Date": "2026-09-21T14:13:03+00:00",
+      "ConditionalMatches": [],
+      "Position": {
+        "X": 1800,
+        "Y": 960
+      },
+      "PointsToWin": 6
+    },
+    {
+      "ID": 13,
+      "Team1Score": null,
+      "Team2Score": null,
+      "Completed": false,
+      "Losers": true,
+      "PicksBans": [],
+      "Current": false,
+      "Date": "2026-09-21T14:13:03+00:00",
+      "ConditionalMatches": [],
+      "Position": {
+        "X": 2000,
+        "Y": 460
+      },
+      "PointsToWin": 6
+    },
+    {
+      "ID": 38,
+      "Team1Score": null,
+      "Team2Score": null,
+      "Completed": false,
+      "Losers": true,
+      "PicksBans": [],
+      "Current": false,
+      "Date": "2026-09-21T14:13:03+00:00",
+      "ConditionalMatches": [],
+      "Position": {
+        "X": 2000,
+        "Y": 860
+      },
+      "PointsToWin": 6
+    },
+    {
+      "ID": 51,
+      "Team1Score": null,
+      "Team2Score": null,
+      "Completed": false,
+      "Losers": true,
+      "PicksBans": [],
+      "Current": true,
+      "Date": "2026-09-21T14:13:03+00:00",
+      "ConditionalMatches": [],
+      "Position": {
+        "X": 2000,
+        "Y": 1060
+      },
+      "PointsToWin": 6
+    },
+    {
+      "ID": 25,
+      "Team1Score": null,
+      "Team2Score": null,
+      "Completed": false,
+      "Losers": true,
+      "PicksBans": [],
+      "Current": false,
+      "Date": "2026-09-21T14:13:03+00:00",
+      "ConditionalMatches": [],
+      "Position": {
+        "X": 2000,
+        "Y": 660
+      },
+      "PointsToWin": 6
+    },
+    {
+      "ID": 52,
+      "Team1Score": null,
+      "Team2Score": null,
+      "Completed": false,
+      "Losers": true,
+      "PicksBans": [],
+      "Current": false,
+      "Date": "2026-09-14T14:13:03+00:00",
+      "ConditionalMatches": [],
+      "Position": {
+        "X": 2200,
+        "Y": 1060
+      },
+      "PointsToWin": 6
+    },
+    {
+      "ID": 39,
+      "Team1Score": null,
+      "Team2Score": null,
+      "Completed": false,
+      "Losers": true,
+      "PicksBans": [],
+      "Current": false,
+      "Date": "2026-09-14T14:13:03+00:00",
+      "ConditionalMatches": [],
+      "Position": {
+        "X": 2200,
+        "Y": 860
+      },
+      "PointsToWin": 6
+    },
+    {
+      "ID": 26,
+      "Team1Score": null,
+      "Team2Score": null,
+      "Completed": false,
+      "Losers": true,
+      "PicksBans": [],
+      "Current": false,
+      "Date": "2026-09-14T14:13:03+00:00",
+      "ConditionalMatches": [],
+      "Position": {
+        "X": 2200,
+        "Y": 660
+      },
+      "PointsToWin": 6
+    },
+    {
+      "ID": 14,
+      "Team1Score": null,
+      "Team2Score": null,
+      "Completed": false,
+      "Losers": true,
+      "PicksBans": [],
+      "Current": false,
+      "Date": "2026-09-14T14:13:03+00:00",
+      "ConditionalMatches": [],
+      "Position": {
+        "X": 2200,
+        "Y": 460
+      },
+      "PointsToWin": 6
+    },
+    {
+      "ID": 42,
+      "Team1Score": null,
+      "Team2Score": null,
+      "Completed": false,
+      "Losers": true,
+      "PicksBans": [],
+      "Current": false,
+      "Date": "2026-09-14T14:13:03+00:00",
+      "ConditionalMatches": [],
+      "Position": {
+        "X": 2400,
+        "Y": 910
+      },
+      "PointsToWin": 6
+    },
+    {
+      "ID": 35,
+      "Team1Score": null,
+      "Team2Score": null,
+      "Completed": false,
+      "Losers": true,
+      "PicksBans": [],
+      "Current": false,
+      "Date": "2026-09-14T14:13:03+00:00",
+      "ConditionalMatches": [],
+      "Position": {
+        "X": 2400,
+        "Y": 810
+      },
+      "PointsToWin": 6
+    },
+    {
+      "ID": 28,
+      "Team1Score": null,
+      "Team2Score": null,
+      "Completed": false,
+      "Losers": true,
+      "PicksBans": [],
+      "Current": false,
+      "Date": "2026-09-14T14:13:03+00:00",
+      "ConditionalMatches": [],
+      "Position": {
+        "X": 2400,
+        "Y": 710
+      },
+      "PointsToWin": 6
+    },
+    {
+      "ID": 22,
+      "Team1Score": null,
+      "Team2Score": null,
+      "Completed": false,
+      "Losers": true,
+      "PicksBans": [],
+      "Current": false,
+      "Date": "2026-09-14T14:13:03+00:00",
+      "ConditionalMatches": [],
+      "Position": {
+        "X": 2400,
+        "Y": 610
+      },
+      "PointsToWin": 6
+    },
+    {
+      "ID": 48,
+      "Team1Score": null,
+      "Team2Score": null,
+      "Completed": false,
+      "Losers": true,
+      "PicksBans": [],
+      "Current": false,
+      "Date": "2026-09-14T14:13:03+00:00",
+      "ConditionalMatches": [],
+      "Position": {
+        "X": 2400,
+        "Y": 1010
+      },
+      "PointsToWin": 6
+    },
+    {
+      "ID": 54,
+      "Team1Score": null,
+      "Team2Score": null,
+      "Completed": false,
+      "Losers": true,
+      "PicksBans": [],
+      "Current": false,
+      "Date": "2026-09-14T14:13:03+00:00",
+      "ConditionalMatches": [],
+      "Position": {
+        "X": 2400,
+        "Y": 1110
+      },
+      "PointsToWin": 6
+    },
+    {
+      "ID": 16,
+      "Team1Score": null,
+      "Team2Score": null,
+      "Completed": false,
+      "Losers": true,
+      "PicksBans": [],
+      "Current": false,
+      "Date": "2026-09-14T14:13:03+00:00",
+      "ConditionalMatches": [],
+      "Position": {
+        "X": 2400,
+        "Y": 510
+      },
+      "PointsToWin": 6
+    },
+    {
+      "ID": 10,
+      "Team1Score": null,
+      "Team2Score": null,
+      "Completed": false,
+      "Losers": true,
+      "PicksBans": [],
+      "Current": false,
+      "Date": "2026-09-14T14:13:03+00:00",
+      "ConditionalMatches": [],
+      "Position": {
+        "X": 2400,
+        "Y": 410
+      },
+      "PointsToWin": 6
+    },
+    {
+      "ID": 55,
+      "Team1Score": null,
+      "Team2Score": null,
+      "Completed": false,
+      "Losers": true,
+      "PicksBans": [],
+      "Current": false,
+      "Date": "2026-09-07T14:13:02+00:00",
+      "ConditionalMatches": [],
+      "Position": {
+        "X": 2600,
+        "Y": 1110
+      },
+      "PointsToWin": 5
+    },
+    {
+      "ID": 49,
+      "Team1Score": null,
+      "Team2Score": null,
+      "Completed": false,
+      "Losers": true,
+      "PicksBans": [],
+      "Current": false,
+      "Date": "2026-09-07T14:13:02+00:00",
+      "ConditionalMatches": [],
+      "Position": {
+        "X": 2600,
+        "Y": 1010
+      },
+      "PointsToWin": 5
+    },
+    {
+      "ID": 43,
+      "Team1Score": null,
+      "Team2Score": null,
+      "Completed": false,
+      "Losers": true,
+      "PicksBans": [],
+      "Current": false,
+      "Date": "2026-09-07T14:13:02+00:00",
+      "ConditionalMatches": [],
+      "Position": {
+        "X": 2600,
+        "Y": 910
+      },
+      "PointsToWin": 5
+    },
+    {
+      "ID": 36,
+      "Team1Score": null,
+      "Team2Score": null,
+      "Completed": false,
+      "Losers": true,
+      "PicksBans": [],
+      "Current": false,
+      "Date": "2026-09-07T14:13:02+00:00",
+      "ConditionalMatches": [],
+      "Position": {
+        "X": 2600,
+        "Y": 810
+      },
+      "PointsToWin": 5
+    },
+    {
+      "ID": 29,
+      "Team1Score": null,
+      "Team2Score": null,
+      "Completed": false,
+      "Losers": true,
+      "PicksBans": [],
+      "Current": false,
+      "Date": "2026-09-07T14:13:02+00:00",
+      "ConditionalMatches": [],
+      "Position": {
+        "X": 2600,
+        "Y": 710
+      },
+      "PointsToWin": 5
+    },
+    {
+      "ID": 23,
+      "Team1Score": null,
+      "Team2Score": null,
+      "Completed": false,
+      "Losers": true,
+      "PicksBans": [],
+      "Current": false,
+      "Date": "2026-09-07T14:13:02+00:00",
+      "ConditionalMatches": [],
+      "Position": {
+        "X": 2600,
+        "Y": 610
+      },
+      "PointsToWin": 5
+    },
+    {
+      "ID": 17,
+      "Team1Score": null,
+      "Team2Score": null,
+      "Completed": false,
+      "Losers": true,
+      "PicksBans": [],
+      "Current": false,
+      "Date": "2026-09-07T14:13:02+00:00",
+      "ConditionalMatches": [],
+      "Position": {
+        "X": 2600,
+        "Y": 510
+      },
+      "PointsToWin": 5
+    },
+    {
+      "ID": 11,
+      "Team1Score": null,
+      "Team2Score": null,
+      "Completed": false,
+      "Losers": true,
+      "PicksBans": [],
+      "Current": false,
+      "Date": "2026-09-07T14:13:02+00:00",
+      "ConditionalMatches": [],
+      "Position": {
+        "X": 2600,
+        "Y": 410
+      },
+      "PointsToWin": 5
+    }
+  ],
+  "Rounds": [
+    {
+      "Name": "Round of 32",
+      "Description": "",
+      "BestOf": 9,
+      "BanCount": 1,
+      "Beatmaps": [],
+      "StartDate": "2026-08-31T00:00:00+00:00",
+      "Matches": [
+        1
+      ]
+    },
+    {
+      "Name": "Round of 16",
+      "Description": "",
+      "BestOf": 9,
+      "BanCount": 1,
+      "Beatmaps": [],
+      "StartDate": "2026-09-07T14:13:02+00:00",
+      "Matches": [
+        2,
+        55,
+        49,
+        43,
+        36,
+        29,
+        23,
+        17,
+        11
+      ]
+    },
+    {
+      "Name": "Quarterfinals",
+      "Description": "",
+      "BestOf": 11,
+      "BanCount": 2,
+      "Beatmaps": [],
+      "StartDate": "2026-09-14T14:13:03+00:00",
+      "Matches": [
+        4,
+        52,
+        39,
+        26,
+        14,
+        42,
+        35,
+        28,
+        22,
+        48,
+        54,
+        16,
+        10
+      ]
+    },
+    {
+      "Name": "Semifinals",
+      "Description": "",
+      "BestOf": 11,
+      "BanCount": 2,
+      "Beatmaps": [],
+      "StartDate": "2026-09-21T14:13:03+00:00",
+      "Matches": [
+        8,
+        20,
+        46,
+        13,
+        38,
+        51,
+        25
+      ]
+    },
+    {
+      "Name": "Finals",
+      "Description": "",
+      "BestOf": 13,
+      "BanCount": 2,
+      "Beatmaps": [],
+      "StartDate": "2026-09-28T14:13:05+00:00",
+      "Matches": [
+        30,
+        33,
+        19,
+        45
+      ]
+    },
+    {
+      "Name": "GrandFinals",
+      "Description": "",
+      "BestOf": 13,
+      "BanCount": 2,
+      "Beatmaps": [],
+      "StartDate": "2026-10-05T14:13:05+00:00",
+      "Matches": [
+        31,
+        40,
+        32
+      ]
+    }
+  ],
+  "Teams": [],
+  "Progressions": [
+    {
+      "SourceID": 1,
+      "TargetID": 2
+    },
+    {
+      "SourceID": 3,
+      "TargetID": 2
+    },
+    {
+      "SourceID": 5,
+      "TargetID": 6
+    },
+    {
+      "SourceID": 7,
+      "TargetID": 6
+    },
+    {
+      "SourceID": 9,
+      "TargetID": 12
+    },
+    {
+      "SourceID": 15,
+      "TargetID": 12
+    },
+    {
+      "SourceID": 21,
+      "TargetID": 24
+    },
+    {
+      "SourceID": 27,
+      "TargetID": 24
+    },
+    {
+      "SourceID": 2,
+      "TargetID": 4
+    },
+    {
+      "SourceID": 6,
+      "TargetID": 4
+    },
+    {
+      "SourceID": 12,
+      "TargetID": 18
+    },
+    {
+      "SourceID": 24,
+      "TargetID": 18
+    },
+    {
+      "SourceID": 4,
+      "TargetID": 8
+    },
+    {
+      "SourceID": 18,
+      "TargetID": 8
+    },
+    {
+      "SourceID": 8,
+      "TargetID": 30
+    },
+    {
+      "SourceID": 30,
+      "TargetID": 31
+    },
+    {
+      "SourceID": 34,
+      "TargetID": 37
+    },
+    {
+      "SourceID": 41,
+      "TargetID": 37
+    },
+    {
+      "SourceID": 47,
+      "TargetID": 50
+    },
+    {
+      "SourceID": 53,
+      "TargetID": 50
+    },
+    {
+      "SourceID": 57,
+      "TargetID": 58
+    },
+    {
+      "SourceID": 59,
+      "TargetID": 58
+    },
+    {
+      "SourceID": 61,
+      "TargetID": 62
+    },
+    {
+      "SourceID": 63,
+      "TargetID": 62
+    },
+    {
+      "SourceID": 37,
+      "TargetID": 44
+    },
+    {
+      "SourceID": 50,
+      "TargetID": 44
+    },
+    {
+      "SourceID": 58,
+      "TargetID": 60
+    },
+    {
+      "SourceID": 62,
+      "TargetID": 60
+    },
+    {
+      "SourceID": 44,
+      "TargetID": 56
+    },
+    {
+      "SourceID": 60,
+      "TargetID": 56
+    },
+    {
+      "SourceID": 56,
+      "TargetID": 30
+    },
+    {
+      "SourceID": 32,
+      "TargetID": 31
+    },
+    {
+      "SourceID": 33,
+      "TargetID": 32
+    },
+    {
+      "SourceID": 19,
+      "TargetID": 33
+    },
+    {
+      "SourceID": 45,
+      "TargetID": 33
+    },
+    {
+      "SourceID": 20,
+      "TargetID": 19
+    },
+    {
+      "SourceID": 46,
+      "TargetID": 45
+    },
+    {
+      "SourceID": 13,
+      "TargetID": 20
+    },
+    {
+      "SourceID": 38,
+      "TargetID": 46
+    },
+    {
+      "SourceID": 51,
+      "TargetID": 46
+    },
+    {
+      "SourceID": 25,
+      "TargetID": 20
+    },
+    {
+      "SourceID": 52,
+      "TargetID": 51
+    },
+    {
+      "SourceID": 39,
+      "TargetID": 38
+    },
+    {
+      "SourceID": 26,
+      "TargetID": 25
+    },
+    {
+      "SourceID": 14,
+      "TargetID": 13
+    },
+    {
+      "SourceID": 42,
+      "TargetID": 39
+    },
+    {
+      "SourceID": 35,
+      "TargetID": 39
+    },
+    {
+      "SourceID": 28,
+      "TargetID": 26
+    },
+    {
+      "SourceID": 22,
+      "TargetID": 26
+    },
+    {
+      "SourceID": 48,
+      "TargetID": 52
+    },
+    {
+      "SourceID": 54,
+      "TargetID": 52
+    },
+    {
+      "SourceID": 16,
+      "TargetID": 14
+    },
+    {
+      "SourceID": 10,
+      "TargetID": 14
+    },
+    {
+      "SourceID": 55,
+      "TargetID": 54
+    },
+    {
+      "SourceID": 49,
+      "TargetID": 48
+    },
+    {
+      "SourceID": 43,
+      "TargetID": 42
+    },
+    {
+      "SourceID": 36,
+      "TargetID": 35
+    },
+    {
+      "SourceID": 29,
+      "TargetID": 28
+    },
+    {
+      "SourceID": 23,
+      "TargetID": 22
+    },
+    {
+      "SourceID": 17,
+      "TargetID": 16
+    },
+    {
+      "SourceID": 11,
+      "TargetID": 10
+    },
+    {
+      "SourceID": 1,
+      "TargetID": 11,
+      "Losers": true
+    },
+    {
+      "SourceID": 3,
+      "TargetID": 11,
+      "Losers": true
+    },
+    {
+      "SourceID": 5,
+      "TargetID": 17,
+      "Losers": true
+    },
+    {
+      "SourceID": 7,
+      "TargetID": 17,
+      "Losers": true
+    },
+    {
+      "SourceID": 9,
+      "TargetID": 23,
+      "Losers": true
+    },
+    {
+      "SourceID": 15,
+      "TargetID": 23,
+      "Losers": true
+    },
+    {
+      "SourceID": 21,
+      "TargetID": 29,
+      "Losers": true
+    },
+    {
+      "SourceID": 27,
+      "TargetID": 29,
+      "Losers": true
+    },
+    {
+      "SourceID": 2,
+      "TargetID": 54,
+      "Losers": true
+    },
+    {
+      "SourceID": 6,
+      "TargetID": 48,
+      "Losers": true
+    },
+    {
+      "SourceID": 12,
+      "TargetID": 42,
+      "Losers": true
+    },
+    {
+      "SourceID": 24,
+      "TargetID": 35,
+      "Losers": true
+    },
+    {
+      "SourceID": 4,
+      "TargetID": 25,
+      "Losers": true
+    },
+    {
+      "SourceID": 18,
+      "TargetID": 13,
+      "Losers": true
+    },
+    {
+      "SourceID": 8,
+      "TargetID": 45,
+      "Losers": true
+    },
+    {
+      "SourceID": 30,
+      "TargetID": 32,
+      "Losers": true
+    },
+    {
+      "SourceID": 34,
+      "TargetID": 36,
+      "Losers": true
+    },
+    {
+      "SourceID": 41,
+      "TargetID": 36,
+      "Losers": true
+    },
+    {
+      "SourceID": 47,
+      "TargetID": 43,
+      "Losers": true
+    },
+    {
+      "SourceID": 53,
+      "TargetID": 43,
+      "Losers": true
+    },
+    {
+      "SourceID": 57,
+      "TargetID": 49,
+      "Losers": true
+    },
+    {
+      "SourceID": 59,
+      "TargetID": 49,
+      "Losers": true
+    },
+    {
+      "SourceID": 61,
+      "TargetID": 55,
+      "Losers": true
+    },
+    {
+      "SourceID": 63,
+      "TargetID": 55,
+      "Losers": true
+    },
+    {
+      "SourceID": 37,
+      "TargetID": 28,
+      "Losers": true
+    },
+    {
+      "SourceID": 50,
+      "TargetID": 22,
+      "Losers": true
+    },
+    {
+      "SourceID": 58,
+      "TargetID": 16,
+      "Losers": true
+    },
+    {
+      "SourceID": 62,
+      "TargetID": 10,
+      "Losers": true
+    },
+    {
+      "SourceID": 44,
+      "TargetID": 51,
+      "Losers": true
+    },
+    {
+      "SourceID": 60,
+      "TargetID": 38,
+      "Losers": true
+    },
+    {
+      "SourceID": 56,
+      "TargetID": 19,
+      "Losers": true
+    }
+  ],
+  "ChromaKeyWidth": 1366,
+  "PlayersPerTeam": 4,
+  "AutoProgressScreens": true,
+  "SplitMapPoolByMods": true,
+  "DisplayTeamSeeds": false
+}
