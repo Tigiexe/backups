@@ -1,0 +1,10 @@
+## Interface: 16001
+## Author: sliccer
+## Version: 1.0.1
+## Dependencies: AtlasLootClassic
+## LoadOnDemand: 1
+## Title: |TInterface\AddOns\AtlasLootClassic\atlas_tga:16|t AtlasLoot Forever |cFF0099FF[BestInSlot Forever]|r
+## Notes: AtlasLootTBC
+## X-AtlasLootClassic-LootModule: 1
+bis_trans\localization.xml
+bisDB.lua

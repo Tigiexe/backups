@@ -16,3 +16,8 @@ desktop.ini
 # Things that must never end up here
 *.realm
 *token*
+
+# WoW: some addon files have "token" in their name and are needed
+!wow/forever/Interface/AddOns/**/*[Tt]oken*
+# Paid addon, don't share it in a public repo
+wow/forever/Interface/AddOns/ZygorGuidesViewerForever/

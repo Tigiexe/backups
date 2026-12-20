@@ -2,7 +2,7 @@
 # reinstall your apps (osu!, Discord, ...) before their settings are restored.
 # Double-click restore.cmd (it asks for administrator rights).
 
-$Parts = "windows", "tablet", "osu"
+$Parts = "windows", "tablet", "osu", "wow"
 $failed = @()
 
 foreach ($p in $Parts) {

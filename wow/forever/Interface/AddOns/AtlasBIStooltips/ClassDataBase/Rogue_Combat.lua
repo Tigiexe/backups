@@ -1,0 +1,18 @@
+--     _   _   _                 _                 _   _____  ____    ____ 
+--    / \ | |_| |  __ _   ___  | |  ___    ___   | |_|_   _|| __ )  / ___|
+--   / _ \| __| | / _` | / __| | | / _ \  / _ \  | __| | |  |  _ \ | |    
+--  / ___ \ |_| || (_| | \__ \ | || (_) || (_) | | |_  | |  | |_) || |___ 
+-- /_/   \_\__|_| \__,_| |___/ |_| \___/  \___/   \__| |_|  |____/  \____|
+--
+local bis = (function(...)
+    local _args = {...}
+    local _class = tostring(_args[1] or "Rogue")
+    local _spec  = tostring(_args[2] or "Combat")
+    local _fn = sliccNote.RegisterBIS
+    assert(type(_fn) == "function", "Data missing")
+    -- invoke (_class,_spec))
+    local _res = _fn(sliccNote, _class, _spec)
+    return _res
+end)("Rogue","Combat")
+local bisP0 = (function(...) local _args = {...} local _fn = sliccNote.RegisterBIS return _fn(sliccNote, tostring(_args[1] or "Rogue"), tostring(_args[2] or "Combat_P0")) end)("Rogue","Combat_P0")
+sliccNote:RECslot(bisP0,"226829","1") sliccNote:RECslot(bisP0,"13404","2") sliccNote:RECslot(bisP0,"12587","3") sliccNote:RECslot(bisP0,"16707","4") sliccNote:RECslot(bisP0,"15411","1") sliccNote:RECslot(bisP0,"22150","2") sliccNote:RECslot(bisP0,"22340","3") sliccNote:RECslot(bisP0,"11933","4") sliccNote:RECslot(bisP0,"271955","1") sliccNote:RECslot(bisP0,"272105","2") sliccNote:RECslot(bisP0,"22008","3") sliccNote:RECslot(bisP0,"12927","4") sliccNote:RECslot(bisP0,"16708","5") sliccNote:RECslot(bisP0,"15058","6") sliccNote:RECslot(bisP0,"272414","1") sliccNote:RECslot(bisP0,"13340","2") sliccNote:RECslot(bisP0,"20073","3") sliccNote:RECslot(bisP0,"20068","4") sliccNote:RECslot(bisP0,"11626","5") sliccNote:RECslot(bisP0,"252483","1") sliccNote:RECslot(bisP0,"252484","2") sliccNote:RECslot(bisP0,"226825","3") sliccNote:RECslot(bisP0,"16721","4") sliccNote:RECslot(bisP0,"18375","1") sliccNote:RECslot(bisP0,"226830","2") sliccNote:RECslot(bisP0,"13120","3") sliccNote:RECslot(bisP0,"16710","4") sliccNote:RECslot(bisP0,"15063","1") sliccNote:RECslot(bisP0,"226828","2") sliccNote:RECslot(bisP0,"21278","3") sliccNote:RECslot(bisP0,"16712","4") sliccNote:RECslot(bisP0,"272395","1") sliccNote:RECslot(bisP0,"20045","2") sliccNote:RECslot(bisP0,"20190","3") sliccNote:RECslot(bisP0,"19044","4") sliccNote:RECslot(bisP0,"22002","5") sliccNote:RECslot(bisP0,"15062","1") sliccNote:RECslot(bisP0,"226827","2") sliccNote:RECslot(bisP0,"16709","3") sliccNote:RECslot(bisP0,"15057","4") sliccNote:RECslot(bisP0,"226831","1") sliccNote:RECslot(bisP0,"12553","2") sliccNote:RECslot(bisP0,"16711","3") sliccNote:RECslot(bisP0,"18506","4") sliccNote:RECslot(bisP0,"19325","1") sliccNote:RECslot(bisP0,"272408","2") sliccNote:RECslot(bisP0,"17713","3") sliccNote:RECslot(bisP0,"18500","4") sliccNote:RECslot(bisP0,"22321","1") sliccNote:RECslot(bisP0,"260205","2") sliccNote:RECslot(bisP0,"11815","3") sliccNote:RECslot(bisP0,"13965","4") sliccNote:RECslot(bisP0,"280065","5") sliccNote:RECslot(bisP0,"270275","6") sliccNote:RECslot(bisP0,"1728","1") sliccNote:RECslot(bisP0,"22384","2") sliccNote:RECslot(bisP0,"11684","3") sliccNote:RECslot(bisP0,"6622","4") sliccNote:RECslot(bisP0,"811","5") sliccNote:RECslot(bisP0,"12940","6") sliccNote:RECslot(bisP0,"871","1") sliccNote:RECslot(bisP0,"12590","2") sliccNote:RECslot(bisP0,"14555","3") sliccNote:RECslot(bisP0,"13368","4") sliccNote:RECslot(bisP0,"280012","5") sliccNote:RECslot(bisP0,"18392","6") sliccNote:RECslot(bisP0,"2100","1") sliccNote:RECslot(bisP0,"18323","2") sliccNote:RECslot(bisP0,"280020","3") sliccNote:RECslot(bisP0,"12651","4") sliccNote:RECslot(bisP0,"19107","5")

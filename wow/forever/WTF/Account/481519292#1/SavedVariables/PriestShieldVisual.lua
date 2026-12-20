@@ -1,0 +1,31 @@
+
+PriestShieldVisualDB = {
+["textY"] = 0,
+["point"] = "CENTER",
+["scale"] = 0.95,
+["shieldDurationVisual"] = true,
+["relativePoint"] = "CENTER",
+["locked"] = true,
+["textFont"] = "default",
+["textX"] = 0,
+["segmentStyle"] = "curved",
+["textColor"] = {
+1,
+0.91,
+0.43,
+},
+["textFontSize"] = 12,
+["weakenedSoulVisual"] = true,
+["y"] = 4.254066944122315,
+["x"] = 124.9533157348633,
+["style"] = "vertical",
+["curvature"] = 0.95,
+["meterColor"] = {
+1,
+0.91,
+0.43,
+},
+["transparency"] = 25,
+["textOutline"] = "none",
+["hideText"] = false,
+}

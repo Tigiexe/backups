@@ -1,0 +1,157 @@
+## Interface: 16001
+## Title: DoesItDiePlus
+## Notes: Useful nameplate and tooltip info for WoW: Forever: cast/channel damage, DoT marks, incoming heals, shields, hunter range, combo points, stat comparisons and action bar numbers. Every part can be switched off. /upt
+## Notes-deDE: Nützliche Infos zu Namensplaketten und Tooltips für WoW: Forever: Zauber- und Kanalschaden, DoT-Markierungen, eingehende Heilung, Schilde, Jägerreichweite, Combopunkte, Wertevergleiche und Zahlen auf den Aktionsleisten. Jeder Teil lässt sich abschalten. /upt
+## Notes-ruRU: Информация для WoW: Forever: урон заклинаний, периодический урон, лечение, щиты, дальность, серии приемов, сравнение характеристик и числа на панелях действий. /upt
+## Author: Ironship
+## Version: 0.9.151
+## OptionalDeps: ElvUI, HydraUI, DaylightUI, EllesmereUI, EllesmereUIActionBars, EllesmereUINameplates, EllesmereUIUnitFrames, EllesmereUIRaidFrames, EllesmereUIBags
+## SavedVariables: UsefulPlatesAndTooltipsDB, UsefulPlatesAndTooltips_SpellDamageInfoDB, UsefulPlatesAndTooltips_DoTInfoDB, UsefulPlatesAndTooltips_ResourceDingDB
+
+Core\Init.lua
+Core\Trace.lua
+Core\Perf.lua
+Core\Meter.lua
+Core\Locale.lua
+Locales\deDE\Core.lua
+Locales\deDE\CastPrediction.lua
+Locales\deDE\DoTInfo.lua
+Locales\deDE\StatsInfo.lua
+Locales\deDE\ResourceDing.lua
+Locales\deDE\Range.lua
+Locales\deDE\ShieldsInfo.lua
+Locales\deDE\HealPrediction.lua
+Locales\deDE\HunterRangeFinder.lua
+Locales\deDE\TriggerGlow.lua
+Locales\ruRU\Core.lua
+Locales\ruRU\CastPrediction.lua
+Locales\ruRU\DoTInfo.lua
+Locales\ruRU\StatsInfo.lua
+Locales\ruRU\ResourceDing.lua
+Locales\ruRU\Range.lua
+Locales\ruRU\ShieldsInfo.lua
+Locales\ruRU\HealPrediction.lua
+Locales\ruRU\HunterRangeFinder.lua
+Locales\ruRU\TriggerGlow.lua
+Core\TalentModsData.lua
+Core\TalentMods.lua
+Core\PlateLayout.lua
+Core\Integrations\ElvUI.lua
+Core\Integrations\HydraUI.lua
+Core\Integrations\DaylightUI.lua
+Core\Orbs.lua
+Core\Appearance.lua
+Core\Gamepad.lua
+Core\UI.lua
+Core\Settings.lua
+Core\API.lua
+Core\Looks.lua
+Core\LookRows.lua
+Core\Frames.lua
+Core\Preview.lua
+
+# SpellDamageInfo, from the addon of that name
+Modules\SpellDamageInfo\Locale.lua
+Modules\SpellDamageInfo\Locale_ruRU.lua
+Modules\SpellDamageInfo\SpellIDs.lua
+Modules\SpellDamageInfo\SpellCoefficients.lua
+Modules\SpellDamageInfo\SpellCoefficientsLinked.lua
+Modules\SpellDamageInfo\Parser.lua
+Modules\SpellDamageInfo\Parser_enUS.lua
+Modules\SpellDamageInfo\Parser_deDE.lua
+Modules\SpellDamageInfo\Parser_ruRU.lua
+Modules\SpellDamageInfo\Parser_frFR.lua
+Modules\SpellDamageInfo\Parser_esES.lua
+Modules\SpellDamageInfo\Parser_ptBR.lua
+Modules\SpellDamageInfo\Parser_zhCN.lua
+Modules\SpellDamageInfo\Parser_koKR.lua
+Modules\SpellDamageInfo\Estimate.lua
+Modules\SpellDamageInfo\History.lua
+Modules\SpellDamageInfo\Core.lua
+Modules\SpellDamageInfo\ActionButtons.lua
+Modules\SpellDamageInfo\Tooltip.lua
+Modules\SpellDamageInfo\API.lua
+Modules\SpellDamageInfo\Options.lua
+
+# CastPrediction: the damage a cast in flight should deal, on the target's bar and plates
+Modules\CastPrediction\Auras.lua
+Modules\CastPrediction\Talents.lua
+Modules\CastPrediction\Core.lua
+Modules\CastPrediction\ManaCost.lua
+Modules\CastPrediction\Options.lua
+Modules\CastPrediction\Commands.lua
+Modules\CastPrediction\API.lua
+
+# DoTInfo: based on a standalone DoT addon by Joe Greive (MIT), via Ironship's German fork (see LICENSE)
+Modules\DoTInfo\Locale.lua
+Modules\DoTInfo\Locale_deDE.lua
+Modules\DoTInfo\Locale_ruRU.lua
+Modules\DoTInfo\Locale_esES.lua
+Modules\DoTInfo\Locale_frFR.lua
+Modules\DoTInfo\Locale_koKR.lua
+Modules\DoTInfo\Locale_ptBR.lua
+Modules\DoTInfo\Locale_zhCN.lua
+Modules\DoTInfo\Core.lua
+Modules\DoTInfo\Modifiers.lua
+Modules\DoTInfo\KillCheck.lua
+Modules\DoTInfo\SwingIcon.lua
+Modules\DoTInfo\MeterLearning.lua
+Modules\DoTInfo\ProcDots.lua
+Modules\DoTInfo\DeathMark.lua
+Modules\DoTInfo\RogueEffects.lua
+Modules\DoTInfo\NativeAuraIDs.lua
+Modules\DoTInfo\RogueAuras.lua
+Modules\DoTInfo\Options.lua
+Modules\DoTInfo\Nameplates.lua
+Modules\DoTInfo\Focus.lua
+Modules\DoTInfo\Party.lua
+Modules\DoTInfo\Execute.lua
+Modules\DoTInfo\ParseCheck.lua
+Modules\DoTInfo\TickViewer.lua
+Modules\DoTInfo\API.lua
+
+Modules\StatsInfo\Weights.lua
+Modules\StatsInfo\EffectData.lua
+Modules\StatsInfo\Effects.lua
+Modules\StatsInfo\StatsInfo.lua
+Modules\StatsInfo\Enchants.lua
+Modules\StatsInfo\Options.lua
+Modules\StatsInfo\BagMarkers.lua
+Modules\StatsInfo\WorldMarkers.lua
+Modules\StatsInfo\QuestMarkers.lua
+
+# ResourceDing, from the addon of that name
+Modules\ResourceDing\Core.lua
+Modules\ResourceDing\Dots.lua
+Modules\ResourceDing\Shards.lua
+Modules\ResourceDing\Mana.lua
+Modules\ResourceDing\Options.lua
+
+Modules\Range\Range.lua
+Modules\Range\Options.lua
+
+# Remaining absorbs on unit frames and nameplates (no floating HUD)
+Modules\ShieldsInfo\ShieldsInfo.lua
+Modules\ShieldsInfo\Options.lua
+
+# Incoming-heal projection (the client's own UnitGetIncomingHeals), redrawn on Blizzard's frames
+Modules\HealPrediction\Core.lua
+Modules\HealPrediction\Hots.lua
+Modules\HealPrediction\Options.lua
+Modules\HealPrediction\API.lua
+
+# Hunter-specific range ladder, beside the existing class range marker
+Modules\HunterRangeFinder\HunterRangeFinder.lua
+Modules\HunterRangeFinder\Options.lua
+
+# TriggerGlow (experimental): a glow on the action bar button of a spell whose moment has come
+Modules\TriggerGlow\Data.lua
+Modules\TriggerGlow\Spells.lua
+Modules\TriggerGlow\Core.lua
+Modules\TriggerGlow\Options.lua
+
+# Profiles and Frames: tool pages before Debug
+Core\ProfilesPage.lua
+Core\FramesPage.lua
+# The diagnostic commands as buttons; last, so its tab is the last one
+Core\Debug.lua

@@ -1,0 +1,178 @@
+## Interface: 16001
+## Title: LFG Forever
+## Notes: Advanced LFG group finder: filter by role, class, whisper, quick invite. Type /lfg
+## Category: Group Finder
+## IconAtlas: friends-icon-tab-quickJoin
+## Author: Artefius
+## Version: 3.8.0
+## X-License: GPLv3
+## X-Category: Chat/Communication
+## X-Curse-Project-ID: 1707849
+## X-Wago-ID: n6VYgWNd
+## X-Website: https://discord.com/invite/z6BU5Rkdsy
+## SavedVariables: LFGForeverDB
+## SavedVariablesPerCharacter: LFGForeverCharDB
+## AddonCompartmentFunc: LFGForever_OnAddonCompartmentClick
+## AddonCompartmentFuncOnEnter: LFGForever_OnAddonCompartmentEnter
+## AddonCompartmentFuncOnLeave: LFGForever_OnAddonCompartmentLeave
+
+# Interface 16001 is GetBuildInfo() dumped from a running Forever 1.60.1
+# client (.libraries/BlizzardInterfaceResources/README.md:7).
+#
+# IconAtlas is LFGF.ICON_ATLAS (core/main.lua), the window's portrait and the
+# tab's icon. Category and IconAtlas are what the in-game AddOns list reads
+# (Blizzard_AddOnList/AddonList.lua:390-395, :456); its search box matches
+# Category, so "group finder" finds this addon.
+#
+# The three AddonCompartmentFunc lines put an entry in Blizzard's AddOns
+# dropdown by the minimap, with IconAtlas beside the title. Blizzard calls the
+# named GLOBALS, defined in core/minimap.lua
+# (Blizzard_Minimap/Mainline/AddonCompartment.lua:102-149).
+#
+# LFGForeverDB holds what the account shares: every setting but two, the
+# window's position and sizes, the minimap button's angle, My filters, My
+# templates, player ratings and player notes. LFGForeverCharDB holds what each
+# character keeps: the two settings saved per character (the Ask to Join and
+# Invite whisper messages), the saved Filters tab and its collapsed sections,
+# favorite activities, the recent party, the search row's picks and the Raid
+# manager's plan. Every key, its table and its default are listed in
+# core/db.lua, the only file that touches the two tables.
+#
+# Version stays literal: releases are zipped by hand, so @project-version@
+# would reach the load greeting unsubstituted. core/main.lua reads it.
+#
+# Files load in .toc order, each receiving (addonName, addonTable) as its `...`.
+#
+# Most of them publish functions on the private table and resolve each other at
+# CALL time, so beyond the rules below the order is for readability. What a
+# file reads at FILE scope must already be there, which gives five rules, all
+# held by spec/LFGForever/window_spec.lua ("every file reads at load only what
+# an earlier file defined"):
+#   * core/locale.lua comes FIRST. It builds LFGF.L, every word the addon shows,
+#     and loads a language pack into it if one is installed (a LoadOnDemand
+#     addon marked "## X-LFGForever-LanguagePack: 1"). Every other file reads
+#     LFGF.L at file scope, so nothing may run before it. No pack is named here:
+#     locale.lua finds packs by that field. .claude/rules/language-packs.md
+#   * core/db.lua comes SECOND: settings.lua reads its LFGF.SAVED_KEYS and
+#     minimap.lua its LFGF.MINIMAP_DEFAULT_ANGLE at file scope.
+#     .claude/rules/saved-variables-db.md
+#   * core/main.lua comes after those two. Five files read what it defines at
+#     file scope: listpanel.lua (Readable, ClassIconAtlas, CreateRowActionButton,
+#     ApplyActionLockTo, INVITE_ICON_ATLAS), filterpanel.lua (MY_FILTERS_MAX,
+#     MY_FILTER_NAME_MAX_LETTERS), window.lua and blizzardtab.lua (TITLE) and
+#     slash.lua (SLASH_COMMAND, TITLE).
+#   * core/settings.xml comes after core/settings.lua, whose global mixin
+#     (LFGForeverSettingsMessageRowMixin) its template names.
+#   * core/filterpanel_shared.lua comes before core/filterpanel_miscellaneous.lua,
+#     core/filterpanel_groupclasses.lua, core/filterpanel_playerclass.lua and
+#     core/filterpanel.lua: each reads its LFGF.FilterShared (the section
+#     builders) at file scope. .claude/rules/filter-miscellaneous-section.md
+# core/activitynames.lua (data only: the English names of dungeons and raids,
+# for the Invite whisper's %dungeon_en%) sits between core/db.lua and
+# core/main.lua, which reads it only at call time.
+# .claude/rules/dungeon-en-placeholder.md
+# core/dungeondistance.lua (the zones, borders and entrances of the Dungeon
+# distance filter) sits after it and before core/main.lua: it reads
+# LFGF.Readable and LFGF.TickedActivityIDs only when a filter is built.
+# .claude/rules/dungeon-distance-filter.md
+# core/playerrow.lua (the one-line player row) comes before core/whisperlog.lua
+# and core/playerratings.lua (the Player ratings tab), which read its
+# LFGF.PlayerRow at file scope. .claude/rules/player-ratings.md
+# core/recentparty.lua (the last five party members) sits just before
+# core/playerratings.lua, whose tab lists them; it is read only at call time.
+# core/raidroster.lua (who is in your group, for the Raid manager's grid) sits
+# right after it; it is read only at call time. core/raidmanager_cells.lua
+# (what each grid cell wants, no UI) and core/raidmanager_placement.lua (who
+# sits where in the plan, no UI) follow it, before core/raidmanager.lua.
+# core/raidmanager_text.lua (the Auto-response's variables and the Send loot
+# rules message, no UI) comes right after the placement file, whose plan
+# %wanted% reads at call time.
+# core/raidlootrules.lua (the Raid settings loot rules record and Send loot
+# rules, no UI) comes right after it; it reads the default Auto-response from
+# it at call time.
+# core/raidautorespond.lua (the Raid controls Auto-respond, shown as "Raid
+# manager: ON / OFF", no UI) comes right after the record, whose
+# Auto-response it fills in at call time.
+# core/raidapplygroups.lua (the Raid controls Apply groups, which moves the
+# raid's players into the grid's groups, no UI) comes right after it; it
+# reads the plan and main.lua's helpers at call time.
+# core/raidmanager_config.lua (the Raid settings loot rules) and
+# core/raidmanager_grid.lua (the Raid groups grid) come right after
+# core/raidmanager.lua, whose LFGF.RAID_TEMPLATE_PARTS they add to at file scope.
+# core/filterpanel_groupclasses.lua (the Groups section's class filter) sits
+# beside the Miscellaneous section's file, before core/filterpanel.lua, which
+# builds with it. .claude/rules/group-class-filter.md
+# core/filterpanel_playerclass.lua (the Find players by class section)
+# comes after it, before core/filterpanel.lua, which builds with it.
+# .claude/rules/player-class-filter.md
+# core/filterpanel_search.lua (the search row: the category and activity
+# dropdowns and the Search button) comes just before core/filterpanel.lua,
+# which reads its LFGF.SEARCH_* sizes at file scope and builds with it.
+# .claude/rules/filterpanel-search-row.md
+# core/raidmanager.lua (the Raid manager tab's content) comes after
+# core/filterpanel_shared.lua, whose LFGF.FilterShared it reads at file scope,
+# and just before core/filterpanel.lua, which reads its
+# LFGF.RAID_MANAGER_SCROLL_BAR_ROOM at file scope and builds with it.
+# .claude/rules/raid-manager.md
+# The panel factories come before core/window.lua, which builds with them, and
+# core/blizzardtab.lua after it, since the tab opens that window.
+# core/blizzardlisting.lua (LFG Forever opens after the player's own listing on
+# Blizzard's Create Listing tab) comes after core/blizzardtab.lua: it calls that
+# file's LFGF.CloseBlizzardGroupFinder and window.lua's LFGF.OpenForListing,
+# both at event time. .claude/rules/open-after-listing.md
+# core/rateleavers.lua (the "rate players who left" chat line) comes after them
+# too: its link opens that window, on the Player ratings tab.
+# .claude/rules/rate-leavers.md
+# core/wholookup.lua (the whisper log's Location lookup) comes just before
+# core/whisperlog.lua, which asks it when a row is filled or a link clicked.
+# .claude/rules/whisper-location-lookup.md
+# core/gamepadui.lua (the window on Blizzard's Gamepad UI list of open windows)
+# comes just before core/window.lua, whose OnShow and OnHide call it.
+# .claude/rules/gamepad-ui.md
+# core/ratingstars.lua (the three rating stars, shared by the Player ratings
+# tab and the Rate a player popup) comes right after core/main.lua, before
+# core/playernotes.lua and core/playerratings.lua, which build with it, at call
+# time. .claude/rules/rate-a-player.md
+# core/playernotes.lua (player notes: saved, shown, and the Rate a player popup
+# every menu opens) comes right after core/ratingstars.lua, before every list
+# whose menus and tooltips call it, at call time. .claude/rules/player-notes.md
+core\locale.lua
+core\db.lua
+core\activitynames.lua
+core\dungeondistance.lua
+core\main.lua
+core\ratingstars.lua
+core\playernotes.lua
+core\relations.lua
+core\talents.lua
+core\settings.lua
+core\settings.xml
+core\listpanel.lua
+core\playerrow.lua
+core\wholookup.lua
+core\whisperlog.lua
+core\recentparty.lua
+core\raidroster.lua
+core\raidmanager_cells.lua
+core\raidmanager_placement.lua
+core\raidmanager_text.lua
+core\raidlootrules.lua
+core\raidautorespond.lua
+core\raidapplygroups.lua
+core\playerratings.lua
+core\filterpanel_shared.lua
+core\filterpanel_miscellaneous.lua
+core\filterpanel_groupclasses.lua
+core\filterpanel_playerclass.lua
+core\filterpanel_search.lua
+core\raidmanager.lua
+core\raidmanager_config.lua
+core\raidmanager_grid.lua
+core\filterpanel.lua
+core\gamepadui.lua
+core\window.lua
+core\blizzardtab.lua
+core\blizzardlisting.lua
+core\rateleavers.lua
+core\minimap.lua
+core\slash.lua

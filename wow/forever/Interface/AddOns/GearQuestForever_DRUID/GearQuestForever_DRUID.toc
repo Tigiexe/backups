@@ -1,0 +1,13 @@
+## Interface: 16001
+## Title: GearQuest Forever: Druid
+## Notes: Hunt lists for this class. GearQuest Forever loads this when you play or simulate it.
+## Author: Henrik8210
+## Version: 1.4.8
+## IconTexture: Interface\Icons\ClassIcon_Druid
+## LoadOnDemand: 1
+## Dependencies: GearQuestForever
+## RequiredDeps: GearQuestForever
+
+Data.Druid.generated.lua
+Data.Druid.Early.1to9.generated.lua
+AuditTips.lua

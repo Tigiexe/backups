@@ -1,0 +1,22 @@
+Dungeon Journal: sources and credits
+
+Quest, loot, boss and map data is checked in game and against:
+- Icy Veins: https://www.icy-veins.com , https://db.icy-veins.com
+- Warcraft Wiki: https://warcraft.wiki.gg
+- foreverchanges.pro, wowforevertalents.com, forever-tool.com, classicdb.ch
+- QuestieDB (WoW Forever): quest, NPC and object reference data
+- Polestar forever-db (WoW Forever client tables): https://github.com/fitzforge/polestar
+- Reports from the Dungeon Journal Discord community
+
+Waypoint arrow:
+- The walking paths the arrow follows are built from Polestar's walking maps
+  by Fitz (https://github.com/fitzforge/polestar), used with his permission.
+
+Maps:
+- Classic dungeon layouts after the Classic Dungeon Walkthrough maps by
+  eintr.net: https://eintr.net/WoW/World-of-Warcraft-Classic-Dungeon-Walkthrough.html
+
+Libraries:
+- LibDeflate by Haoqian He (zlib License), in Libs/LibDeflate
+
+World of Warcraft and its names, art and data belong to Blizzard Entertainment.

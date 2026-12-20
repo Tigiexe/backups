@@ -1,0 +1,39 @@
+-- Crafting materials from Wowhead's WoW: Forever recipe pages, for the recipes where AtlasLoot's list is different.
+-- REAGENTS: [spellID] = { { item ids }, { counts } }; MADE: [spellID] = number of items one craft makes.
+local _, ns = ...
+ns = ns or {}
+ns.REAGENTS = ns.REAGENTS or {}
+ns.MADE = ns.MADE or {}
+local R = {
+  [3115] = { { 2835 }, { 1 } },   -- Rough Weightstone
+  [3117] = { { 2838 }, { 1 } },   -- Heavy Weightstone
+  [3116] = { { 2836 }, { 1 } },   -- Coarse Weightstone
+  [3324] = { { 2840, 2320, 3470 }, { 8, 3, 3 } },   -- Runed Copper Pants
+  [9921] = { { 7912 }, { 1 } },   -- Solid Weightstone
+  [16640] = { { 12365 }, { 1 } },   -- Dense Weightstone
+  [10572] = { { 4304, 8153, 8172 }, { 16, 2, 2 } },   -- Wild Leather Leggings
+  [10574] = { { 4304, 8153, 8172 }, { 16, 2, 2 } },   -- Wild Leather Cloak
+  [16650] = { { 8170, 12810, 12803, 8153, 12364, 14341 }, { 40, 2, 4, 4, 1, 1 } },   -- Wildthorn Mail
+  [16661] = { { 8170, 12810, 7080, 12361, 14341 }, { 20, 4, 4, 4, 1 } },   -- Storm Gauntlets
+  [16728] = { { 8170, 12810, 8168, 12799, 12364, 14341 }, { 40, 4, 60, 6, 2, 1 } },   -- Helm of the Great Chief
+  [16746] = { { 249427, 12810, 12364, 12800, 249429, 14341 }, { 20, 30, 6, 6, 10, 2 } },   -- Invulnerable Mail
+  [23628] = { { 8170, 7076, 12803, 14341 }, { 12, 3, 3, 1 } },   -- Heavy Timbermaw Belt
+  [23629] = { { 8170, 7076, 12803, 14341 }, { 20, 6, 6, 1 } },   -- Heavy Timbermaw Boots
+  [3855] = { { 4305, 2319, 3182, 5500 }, { 2, 4, 4, 1 } },   -- Spidersilk Boots
+  [3758] = { { 2997, 2605, 2321 }, { 5, 1, 1 } },   -- Green Woolen Bag
+  [6688] = { { 2997, 2604, 2321 }, { 5, 1, 1 } },   -- Red Woolen Bag
+  [6693] = { { 4305, 4234, 2321, 2605 }, { 5, 3, 3, 1 } },   -- Green Silk Pack
+  [6695] = { { 4305, 2325, 2321 }, { 6, 1, 4 } },   -- Black Silk Pack
+  [12079] = { { 4339, 2604, 8343 }, { 5, 2, 2 } },   -- Red Mageweave Bag
+  [18405] = { { 14048, 8170, 14341 }, { 5, 2, 1 } },   -- Runecloth Bag
+  [18445] = { { 14048, 14342, 14341, 249431, 249430, 249409 }, { 4, 1, 1, 10, 2, 4 } },   -- Mooncloth Bag
+  [18454] = { { 14048, 14342, 9210, 13926, 12364, 12810, 14341, 249431 }, { 10, 8, 8, 4, 4, 6, 2, 10 } },   -- Gloves of Spell Mastery
+  [18455] = { { 14048, 14342, 14344, 249429, 249428, 249431, 14341 }, { 8, 12, 2, 5, 5, 8, 2 } },   -- Bottomless Bag
+  [18456] = { { 14048, 14342, 12811, 13926, 9210, 14341, 249431 }, { 12, 8, 2, 2, 8, 2, 10 } },   -- Truefaith Vestments
+  [18457] = { { 14048, 7078, 7082, 7076, 7080, 14341, 249431 }, { 12, 8, 8, 8, 8, 2, 10 } },   -- Robe of the Archmage
+  [18458] = { { 14048, 12662, 14256, 7078, 12808, 14341, 249431 }, { 12, 20, 40, 8, 8, 2, 10 } },   -- Robe of the Void
+  [22866] = { { 14048, 9210, 14342, 7080, 7078, 14344, 14341, 249431 }, { 16, 8, 8, 10, 10, 4, 6, 10 } },   -- Belt of the Archmage
+  [2549] = { { 1015, 2678 }, { 2, 1 } },   -- Seasoned Wolf Kabob (Cooking: Mild Spices, not Stormwind Seasoning Herbs)
+}
+for k, v in pairs(R) do ns.REAGENTS[k] = v end
+ns.MADE[19047] = 2   -- Cured Rugged Hide makes 2

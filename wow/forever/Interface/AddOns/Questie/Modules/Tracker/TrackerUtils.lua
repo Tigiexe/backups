@@ -1,0 +1,837 @@
+---@type TaintWatch
+local TaintWatch = QuestieLoader:ImportModule("TaintWatch")
+---@type QuestieCompat
+local QuestieCompat = QuestieLoader:ImportModule("QuestieCompat")
+
+---@class TrackerUtils
+local TrackerUtils = QuestieLoader:ImportModule("TrackerUtils")
+-------------------------
+--Import QuestieTracker modules.
+-------------------------
+---@type QuestieTracker
+local QuestieTracker = QuestieLoader:ImportModule("QuestieTracker")
+---@type Sorter
+local Sorter = QuestieLoader:ImportModule("Sorter")
+---@type TrackerLinePool
+local TrackerLinePool = QuestieLoader:ImportModule("TrackerLinePool")
+---@type TrackerLayout
+local TrackerLayout = QuestieLoader:ImportModule("TrackerLayout")
+---@type AchievementTracking
+local AchievementTracking = QuestieLoader:ImportModule("AchievementTracking")
+---@type TrackerData
+local TrackerData = QuestieLoader:ImportModule("TrackerData")
+---@type TrackerQuestTimers
+local TrackerQuestTimers = QuestieLoader:ImportModule("TrackerQuestTimers")
+---@type QuestSection
+local QuestSection = QuestieLoader:ImportModule("QuestSection")
+---@type TrackerRecipes
+local TrackerRecipes = QuestieLoader:ImportModule("TrackerRecipes")
+---@type TrackerMapEligibility
+local TrackerMapEligibility = QuestieLoader:ImportModule("TrackerMapEligibility")
+---@type TrackerFadeTicker
+local TrackerFadeTicker = QuestieLoader:ImportModule("TrackerFadeTicker")
+---@type QuestieCombatQueue
+local QuestieCombatQueue = QuestieLoader:ImportModule("QuestieCombatQueue")
+-------------------------
+--Import Questie modules.
+-------------------------
+---@type Expansions
+local Expansions = QuestieLoader:ImportModule("Expansions")
+---@type ActiveQuests
+local ActiveQuests = QuestieLoader:ImportModule("ActiveQuests")
+---@type QuestieDB
+local QuestieDB = QuestieLoader:ImportModule("QuestieDB")
+---@type QuestieMap
+local QuestieMap = QuestieLoader:ImportModule("QuestieMap")
+---@type QuestieCoords
+local QuestieCoords = QuestieLoader:ImportModule("QuestieCoords")
+---@type ZoneDB
+local ZoneDB = QuestieLoader:ImportModule("ZoneDB")
+---@type DistanceUtils
+local DistanceUtils = QuestieLoader:ImportModule("DistanceUtils")
+---@type QuestieLib
+local QuestieLib = QuestieLoader:ImportModule("QuestieLib")
+---@type l10n
+local l10n = QuestieLoader:ImportModule("l10n")
+---@type MapIconFlash
+local MapIconFlash = QuestieLoader:ImportModule("MapIconFlash")
+
+
+local IsAddOnLoaded = QuestieCompat.IsAddOnLoaded
+local GetItemCount = QuestieCompat.GetItemCount
+local GetItemSpell = QuestieCompat.GetItemSpell
+local IsEquippableItem = QuestieCompat.IsEquippableItem
+
+local tinsert = table.insert
+
+-- Runs while the tracker sort depends on the player's position.
+local movementTicker
+
+local _QuestLogScrollBar = (QuestLogListScrollFrame and QuestLogListScrollFrame.ScrollBar) or QuestLogListScrollFrameScrollBar
+
+---@param quest table The table provided by QuestieDB.GetQuest(questId)
+function TrackerUtils:ShowQuestLog(quest)
+    -- Opening it from addon code taints Forever's gamepad bindings, which leads to a crash
+    if Questie.IsForever and InputUtil and InputUtil.IsGamepadUIEnabled() then
+        Questie:Print(l10n("Opening the quest log from Questie is disabled in controller mode. Open it with your controller instead."))
+        return
+    end
+
+    -- Forever: QuestMapFrame_OpenToQuestDetails changes the world map from addon code, which leaves the map's state
+    -- tainted for the session. Later map navigation in combat then gets Blizzard's pins blocked
+    -- (SetPassThroughButtons, SetPropagateMouseClicks). Selecting the quest and opening its map through the client
+    -- keeps Blizzard's own code in charge of the map.
+    if Questie.IsForever then
+        if InCombatLockdown() then
+            Questie:Print(l10n("Can't open Quest Log while in combat. Open it manually."))
+            return
+        end
+        TaintWatch.Note("C_QuestLog.SetSelectedQuest", quest.Id)
+        C_QuestLog.SetSelectedQuest(quest.Id)
+        -- Quests without a map (e.g. some writs) still open the map, on the player's zone
+        local uiMapId = QuestieCompat.GetQuestUiMapID(quest.Id) or C_Map.GetBestMapForUnit("player")
+        if uiMapId then
+            QuestieCompat.OpenWorldMap(uiMapId)
+        end
+        return
+    end
+
+    -- Classic can expose both interfaces; preserve its standalone log and addon replacements.
+    local questFrame = QuestLogExFrame or ClassicQuestLog or QuestLogFrame
+    if QuestMapFrame_OpenToQuestDetails and not questFrame then
+        -- The modern quest log owns selection and scrolling, and takes a quest ID rather than a log index.
+        if not InCombatLockdown() then
+            TaintWatch.Note("QuestMapFrame_OpenToQuestDetails", quest.Id)
+            QuestMapFrame_OpenToQuestDetails(quest.Id)
+        else
+            Questie:Print(l10n("Can't open Quest Log while in combat. Open it manually."))
+        end
+        return
+    end
+
+    --HideUIPanel(questFrame) -- don't use as I don't see why to use and protected function taints in combat
+    local questLogIndex = QuestieCompat.GetQuestLogIndexByID(quest.Id)
+    QuestieCompat.SelectQuestLogEntry(questLogIndex)
+
+    -- Scroll to the quest in the quest log
+    local scrollSteps = _QuestLogScrollBar:GetValueStep()
+    _QuestLogScrollBar:SetValue(questLogIndex * scrollSteps - scrollSteps * 3)
+
+    if not questFrame:IsShown() then
+        if not InCombatLockdown() then
+            ShowUIPanel(questFrame)
+
+            --Addon specific behaviors
+            if (QuestLogEx) then
+                QuestLogEx:Maximize()
+            end
+        else
+            Questie:Print(l10n("Can't open Quest Log while in combat. Open it manually."))
+        end
+    end
+
+    QuestieCompat.QuestLog_UpdateQuestDetails()
+    QuestieCompat.QuestLog_Update()
+end
+
+---Checks for TomTom's waypoint API, which other addons may provide as well.
+---Its tracker shortcut, menu entries and option are offered only while this is true.
+---@return boolean
+function TrackerUtils.IsTomTomAvailable()
+    return TomTom ~= nil and TomTom.AddWaypoint ~= nil
+end
+
+---@param title string The name of the WayPoint
+---@param zone number The zone ID number
+---@param x number X coordinate
+---@param y number Y coordinate
+function TrackerUtils:SetTomTomTarget(title, zone, x, y)
+    if TrackerUtils.IsTomTomAvailable() then
+        if Questie.db.char._tom_waypoint and TomTom.RemoveWaypoint then -- remove old waypoint
+            TomTom:RemoveWaypoint(Questie.db.char._tom_waypoint)
+        end
+        local uiMapId = ZoneDB:GetUiMapIdByAreaId(zone)
+        Questie.db.char._tom_waypoint = TomTom:AddWaypoint(uiMapId, x / 100, y / 100, {title = title, crazy = true, from = "Questie"})
+    end
+end
+
+---Quest navigation and ctrl-click use the same eligibility as the menu, evaluated against current data.
+---@param questId QuestId
+---@param expectedQuest Quest? Original quest captured by the initiating row or menu.
+---@return boolean
+function TrackerUtils.SetQuestTomTomTarget(questId, expectedQuest)
+    local quest, capabilities = TrackerMapEligibility.RefreshAndGetCapabilities(questId, expectedQuest)
+    if not (capabilities and capabilities.canNavigateQuest) then
+        return false
+    end
+    local spawn, zone, name = DistanceUtils.GetNearestSpawnForQuest(quest)
+    if not spawn then
+        return false
+    end
+    TrackerUtils:SetTomTomTarget(name, zone, spawn[1], spawn[2])
+    return true
+end
+
+---Opens the world map on the zone of the quest's nearest objective or finisher and flashes the quest's icons.
+---@param questId QuestId
+---@param expectedQuest Quest? Original quest captured by the initiating row.
+---@return boolean
+function TrackerUtils.ShowQuestOnMap(questId, expectedQuest)
+    local quest, capabilities = TrackerMapEligibility.RefreshAndGetCapabilities(questId, expectedQuest)
+    if not (capabilities and capabilities.canNavigateQuest) then
+        return false
+    end
+    local spawn, zone = DistanceUtils.GetNearestSpawnForQuest(quest)
+    if not spawn then
+        return false
+    end
+    if (not QuestieCompat.OpenWorldMap(ZoneDB:GetUiMapIdByAreaId(zone))) then
+        -- Flashing hides all other icons, which must not happen on a map that did not switch.
+        return false
+    end
+    -- FlashFinisher flashes all map icons of a quest, not only its finisher.
+    TrackerUtils:FlashFinisher(capabilities.quest)
+    return true
+end
+
+---@param objective QuestObjective
+function TrackerUtils:ShowObjectiveOnMap(objective)
+    local _, zoneId = DistanceUtils.GetNearestObjective(objective.spawnList)
+    if zoneId then
+        if QuestieCompat.OpenWorldMap(ZoneDB:GetUiMapIdByAreaId(zoneId)) then
+            TrackerUtils:FlashObjective(objective)
+        end
+    end
+end
+
+---@param objectives QuestObjective[]
+---@return AreaId?
+local function _GetNearestObjectiveZone(objectives)
+    local bestZone, bestDistance
+    for _, objective in pairs(objectives) do
+        local spawn, zone, _, distance = DistanceUtils.GetNearestObjective(objective.spawnList)
+        if spawn and (not bestDistance or distance < bestDistance) then
+            bestZone, bestDistance = zone, distance
+        end
+    end
+    return bestZone
+end
+
+---Opens the map at the nearest objective and flashes all given objectives together.
+---@param objectives QuestObjective[]
+function TrackerUtils:ShowQuestObjectivesOnMap(objectives)
+    local zoneId = _GetNearestObjectiveZone(objectives)
+    if zoneId then
+        if QuestieCompat.OpenWorldMap(ZoneDB:GetUiMapIdByAreaId(zoneId)) then
+            TrackerUtils:FlashObjectives(objectives)
+        end
+    end
+end
+
+---@param quest Quest The table provided by QuestieDB.GetQuest(questId)
+function TrackerUtils:ShowFinisherOnMap(quest)
+    local _, zoneId = DistanceUtils.GetNearestFinisherOrStarter(quest.Finisher)
+    if zoneId then
+        if QuestieCompat.OpenWorldMap(ZoneDB:GetUiMapIdByAreaId(zoneId)) then
+            TrackerUtils:FlashFinisher(quest)
+        end
+    end
+end
+
+---@param objective table The table provided by QuestieDB.GetQuest(questId).Objectives[objective]
+function TrackerUtils:FlashObjective(objective)
+    TrackerUtils:FlashObjectives({objective})
+end
+
+---Flashes the map icons of all given objectives together, hiding every other icon during the flash.
+---@param objectives table[] Tables provided by QuestieDB.GetQuest(questId).Objectives
+function TrackerUtils:FlashObjectives(objectives)
+    local frames = {}
+    for _, objective in pairs(objectives) do
+        for _, spawn in pairs(objective.AlreadySpawned or {}) do
+            for _, frame in pairs(spawn.mapRefs or {}) do
+                tinsert(frames, frame)
+            end
+        end
+    end
+    if #frames > 0 then
+        MapIconFlash.Flash(frames)
+    end
+end
+
+---@param quest table The table provided by QuestieDB.GetQuest(questId)
+function TrackerUtils:FlashFinisher(quest)
+    local frames = {}
+    for _, frameName in pairs(QuestieMap.questIdFrames[quest.Id] or {}) do
+        local icon = _G[frameName]
+        if icon and (not icon.miniMapIcon) then
+            tinsert(frames, icon)
+        end
+    end
+    MapIconFlash.Flash(frames)
+end
+
+---@param itemId number
+---@return boolean
+function TrackerUtils:IsQuestItemUsable(itemId)
+    if itemId and (GetItemSpell(itemId) or IsEquippableItem(itemId)) then
+        return true
+    end
+
+    return false
+end
+
+---@param quest Quest
+---@return string|nil completionText Quest Completion text string or nil
+function TrackerUtils:GetCompletionText(quest)
+    local completionText
+    if GetQuestLogCompletionText then
+        local questIndex = QuestieCompat.GetQuestLogIndexByID(quest.Id)
+        completionText = GetQuestLogCompletionText(questIndex)
+    end
+
+    if completionText then
+        return completionText
+    elseif quest.Description and next(quest.Description) then
+        local descr = quest.Description[1]
+        return descr
+    end
+end
+
+---Clears Blizzard super tracking only when it points at the quest Questie focused, so other super tracking stays.
+---@param questId QuestId
+local function _ClearSuperTrackedQuest(questId)
+    if QuestieCompat.GetSuperTrackedQuestID() == questId then
+        QuestieCompat.ClearSuperTrackedQuest()
+    end
+end
+
+function TrackerUtils:UnFocus()
+    -- reset HideIcons to match savedvariable state
+    if (not Questie.db.char.TrackerFocus) then
+        return
+    end
+    for questId in ActiveQuests.Iterate() do
+        local quest = QuestieDB.GetQuest(questId)
+
+        if quest then
+            quest.FadeIcons = nil
+            if next(quest.Objectives) then
+                if Questie.db.char.TrackerHiddenQuests[quest.Id] then
+                    quest.HideIcons = true
+                    quest.FadeIcons = nil
+                else
+                    quest.HideIcons = nil
+                    quest.FadeIcons = nil
+                end
+            end
+        end
+    end
+
+    -- Clear the focus first: the super tracking change may notify TrackerSuperTrack right away.
+    local focus = Questie.db.char.TrackerFocus
+    Questie.db.char.TrackerFocus = nil
+    _ClearSuperTrackedQuest(focus)
+end
+
+---@param questId number Quest ID number
+---@param expectedQuest Quest? Original quest captured by a menu.
+---@return boolean
+function TrackerUtils:FocusQuest(questId, expectedQuest)
+    local _, capabilities = TrackerMapEligibility.RefreshAndGetCapabilities(questId, expectedQuest)
+    if not (capabilities and capabilities.canFocusQuest) then
+        return false
+    end
+
+    if Questie.db.char.TrackerFocus and Questie.db.char.TrackerFocus ~= questId then
+        TrackerUtils:UnFocus()
+    end
+
+    Questie.db.char.TrackerFocus = questId
+    if QuestieCompat.GetSuperTrackedQuestID() ~= questId then
+        QuestieCompat.SetSuperTrackedQuestID(questId)
+    end
+    for questLogQuestId in ActiveQuests.Iterate() do
+        local quest = QuestieDB.GetQuest(questLogQuestId)
+        if quest then
+            if questLogQuestId == questId then
+                quest.HideIcons = nil
+                quest.FadeIcons = nil
+            else
+                quest.FadeIcons = true
+            end
+        end
+    end
+    return true
+end
+
+---@return table|nil position Returns Players current X/Y coordinates or nil if a Players postion can't be determined
+local function _GetWorldPlayerPosition()
+    -- Turns coords into 'world' coords so it can be compared with any coords in another zone
+    local mapPosition, mapID = QuestieCoords.GetPlayerMapPosition()
+    if (not mapPosition) or (not mapPosition.x) then
+        return nil
+    end
+
+    local worldPosition = select(2, C_Map.GetWorldPosFromMapPos(mapID, mapPosition))
+    local position = {
+        x = worldPosition.x,
+        y = worldPosition.y
+    }
+
+    return position
+end
+
+---@param uiMapId number Continent ID number
+---@return string Continent Returns Continent Name or "UNKNOW"
+local function _GetContinent(uiMapId)
+    if (not uiMapId) then
+        return "UNKNOWN"
+    end
+
+    local useUiMapId = uiMapId
+    local mapInfo = C_Map.GetMapInfo(useUiMapId)
+    while mapInfo and mapInfo.mapType ~= 2 and mapInfo.parentMapID ~= useUiMapId do
+        useUiMapId = mapInfo.parentMapID
+        mapInfo = C_Map.GetMapInfo(useUiMapId)
+    end
+
+    if mapInfo ~= nil then
+        return mapInfo.name
+    else
+        return "UNKNOWN"
+    end
+end
+
+---@param zoneOrSort ZoneOrSort
+---@param questId QuestId
+---@return string zoneName Returns the zone name for a quest based on the quests zoneOrSort value and the current tracker sorting method. If the quest has no explicit zone or category, it will return "Unknown Zone".
+--- Without a zone sort it returns the one group that all quests share.
+local function _GetZoneName(zoneOrSort, questId, nativeHeader)
+    local zoneName
+    local _, zoneSort = Sorter.GetSorts()
+    if zoneSort then
+        if nativeHeader then
+            return nativeHeader
+        elseif not zoneOrSort then
+            return l10n("Unknown Zone")
+        elseif zoneOrSort > 0 then
+            -- Valid ZoneID
+            zoneName = ZoneDB.GetZoneName(zoneOrSort)
+        elseif (zoneOrSort) < 0 then
+            -- Valid CategoryID
+            zoneName = ZoneDB.GetCategoryName(zoneOrSort)
+        else
+            -- The quest has no explicit zone or category. Fallback to "Unknown Zone"
+            zoneName = l10n("Unknown Zone")
+            Questie.Debug(Questie.DEBUG_CRITICAL, "[TrackerUtils:_GetZoneName] zoneOrSort", zoneOrSort, "of quest", questId, "is not in the Database!")
+        end
+    else
+        zoneName = l10n("Quests")
+    end
+    return zoneName or l10n("Unknown Zone")
+end
+
+---Returns the tracker group a quest is listed under; `collapsedZones` is keyed by this name.
+---@param quest TrackerQuest
+---@return string groupName The zone or category when a zone sort is chosen, otherwise the one group that all quests share.
+function TrackerUtils.GetQuestGroupName(quest)
+    return _GetZoneName(quest.zoneOrSort, quest.Id, quest.zoneName)
+end
+
+---Sets `distance` and `isOnPlayerContinent` for the sorts that use the player's position.
+---@param questDetails table<QuestId, QuestSortDetails>
+local function _AddProximityDetails(questDetails)
+    local playerContinent = _GetContinent(C_Map.GetBestMapForUnit("player"))
+
+    for _, details in pairs(questDetails) do
+        local _, zoneId, _, distance = DistanceUtils.GetNearestSpawnForQuest(details.quest)
+        if not zoneId and Questie.db.profile.debugEnabled then
+            Questie.Debug(Questie.DEBUG_CRITICAL, "No zone for quest, zoneName, zoneOrSort: ", details.quest.Id, details.quest.zoneName, details.quest.zoneOrSort)
+            for i, j in pairs(details.quest.Objectives) do
+                Questie.Debug(Questie.DEBUG_CRITICAL, "Objective", i , "(complete: ", j.Completed ,"):", j.Type, j.Id, j.Description)
+            end
+        end
+        -- Without a spawn there is no zone, and the distance is only DistanceUtils' "nothing found" value.
+        details.distance = zoneId and distance or nil
+        -- An unknown continent matches nothing, also when the player's own continent is unknown
+        local questContinent = zoneId and _GetContinent(ZoneDB:GetUiMapIdByAreaId(zoneId))
+        details.isOnPlayerContinent = questContinent ~= "UNKNOWN" and questContinent == playerContinent
+    end
+end
+
+---Sets `isShown` on every quest by the rule QuestSection draws with.
+---@param questDetails table<QuestId, QuestSortDetails>
+local function _AddShownState(questDetails)
+    local shownZoneId = QuestSection.GetShownZoneId()
+    for questId, details in pairs(questDetails) do
+        local quest = details.quest
+        local complete = quest:IsComplete()
+        -- A running timer keeps a complete quest shown and keeps a complete or failed quest from collapsing, which
+        -- QuestSection.HasVisibleQuestItems reads before the tracker draws. A quest in progress depends on neither.
+        if complete ~= 0 or quest.isComplete then
+            TrackerQuestTimers:UpdateAndGetRemainingTime(quest)
+        end
+        details.isShown = QuestSection.IsQuestShown(questId, quest, complete, shownZoneId)
+    end
+end
+
+---Redraws the tracker every five seconds while the player is moving, so sorts that use the player's position stay current.
+local function _StartMovementTicker()
+    Questie.Debug(Questie.DEBUG_DEVELOP, "[TrackerUtils:GetSortedQuestIds] - Proximity Timer Started!")
+
+    local lastPosition
+    movementTicker = C_Timer.NewTicker(5.0, function()
+        -- Instances have no distances to follow. The first sort after leaving starts a new ticker.
+        if IsInInstance() then
+            Questie.Debug(Questie.DEBUG_DEVELOP, "[TrackerUtils:GetSortedQuestIds] - Proximity Timer Stopped!")
+            movementTicker:Cancel()
+            movementTicker = nil
+            return
+        end
+
+        local position = _GetWorldPlayerPosition()
+        if not position then
+            return
+        end
+
+        local movedDistance = lastPosition and QuestieLib.Euclid(position.x, position.y, lastPosition.x, lastPosition.y)
+        if movedDistance and movedDistance <= 0.01 then
+            return
+        end
+
+        Questie.Debug(Questie.DEBUG_SPAM, "[TrackerUtils:GetSortedQuestIds] - Proximity Timer Updated!")
+        lastPosition = position
+
+        QuestieCombatQueue:Queue(function()
+            -- Don't update tracker if we're in a pet battle
+            if Expansions.Current >= Expansions.MoP and Questie.db.profile.hideTrackerInPetBattles and C_PetBattles and C_PetBattles.IsInBattle() then
+                Questie.Debug(Questie.DEBUG_DEVELOP, "[TrackerUtils] Skipped proximity timer tracker update - in pet battle")
+                return
+            end
+            TrackerUtils.FilterProximityTimer = true
+            QuestieTracker:Update()
+        end)
+    end)
+end
+
+---@return QuestId[] sortedQuestIds The quests the tracker shows, group by group, in the order chosen in the tracker options.
+---@return table<QuestId, QuestSortDetails> questDetails Every tracker quest: display records, completion fractions and grouping labels.
+function TrackerUtils:GetSortedQuestIds()
+    ---@type table<QuestId, QuestSortDetails>
+    local questDetails = {}
+
+    -- Update quest objectives
+    for questId, quest in pairs(TrackerData.GetQuests()) do
+        if quest then
+            local percent = 0
+            if quest:IsComplete() == 1 or quest.isComplete then
+                percent = 1
+            elseif #quest.Objectives > 0 then
+                for _, objective in ipairs(quest.Objectives) do
+                    if objective.Completed then
+                        percent = percent + 1
+                    elseif objective.Needed and objective.Needed > 0 and objective.Collected then
+                        percent = percent + math.min(1, math.max(0, objective.Collected / objective.Needed))
+                    end
+                end
+                percent = percent / #quest.Objectives
+            end
+
+            questDetails[questId] = {
+                quest = quest,
+                zoneName = TrackerUtils.GetQuestGroupName(quest),
+                questCompletePercent = percent,
+            }
+        end
+    end
+
+    -- The sorts only see the quests the tracker shows, so a hidden quest cannot move a header or take a place
+    _AddShownState(questDetails)
+    ---@type table<QuestId, QuestSortDetails>
+    local shownQuestDetails = {}
+    for questId, details in pairs(questDetails) do
+        if details.isShown then
+            shownQuestDetails[questId] = details
+        end
+    end
+
+    -- Add what the chosen sorts need beyond the quest itself
+    local questSort, zoneSort = Sorter.GetSorts()
+    local usesPlayerPosition = (questSort ~= nil and questSort.usesPlayerPosition) or (zoneSort ~= nil and zoneSort.usesPlayerPosition)
+    if usesPlayerPosition then
+        _AddProximityDetails(shownQuestDetails)
+    end
+
+    -- Follow the player only while a sort depends on their position
+    if usesPlayerPosition then
+        if (not movementTicker) and (not IsInInstance()) then
+            _StartMovementTicker()
+        end
+    elseif movementTicker then
+        Questie.Debug(Questie.DEBUG_DEVELOP, "[TrackerUtils:GetSortedQuestIds] - Proximity Timer Stopped!")
+        movementTicker:Cancel()
+        movementTicker = nil
+        TrackerUtils.FilterProximityTimer = nil
+    end
+
+    -- QuestSection draws a header whenever the group name changes, so it takes the groups as one list.
+    ---@type QuestId[]
+    local sortedQuestIds = {}
+    for _, group in ipairs(Sorter.Sort(shownQuestDetails, questSort, zoneSort)) do
+        for _, questId in ipairs(group.questIds) do
+            sortedQuestIds[#sortedQuestIds + 1] = questId
+        end
+    end
+
+    return sortedQuestIds, questDetails
+end
+
+-- Spoken disables AI_VoiceOver and takes over the VoiceOver global when both are installed
+function TrackerUtils:IsVoiceOverLoaded()
+    if (IsAddOnLoaded("AI_VoiceOver") and IsAddOnLoaded("AI_VoiceOverData_Vanilla")) and (not self:IsSpokenLoaded()) then
+        return true
+    end
+
+    return false
+end
+
+function TrackerUtils:IsSpokenLoaded()
+    return IsAddOnLoaded("Spoken") and IsAddOnLoaded("Spoken_Quests")
+end
+
+---@param questId QuestId
+---@return boolean
+function TrackerUtils.CanShareQuest(questId)
+    return IsInGroup() and QuestieCompat.IsQuestPushable(questId)
+end
+
+---@param questId QuestId
+function TrackerUtils.ShareQuest(questId)
+    -- QuestLogPushQuest is blocked in combat
+    if InCombatLockdown() then
+        Questie:Print(l10n("Can't share a Quest while in combat."))
+        return
+    end
+    QuestieCompat.PushQuest(questId)
+end
+
+function TrackerUtils:UpdateVoiceOverPlayButtons()
+    if self:IsVoiceOverLoaded() then
+        if Questie_BaseFrame.isSizing == true or Questie_BaseFrame.isMoving == true then
+            Questie.Debug(Questie.DEBUG_SPAM, "[TrackerUtils:UpdateVoiceOverPlayButtons]")
+        else
+            Questie.Debug(Questie.DEBUG_INFO, "[TrackerUtils:UpdateVoiceOverPlayButtons]")
+        end
+
+        for i = 1, 75 do
+            local title, _, _, isHeader, _, _, _, questId = QuestieCompat.GetQuestLogTitle(i)
+
+            if not (title and questId) then
+                break
+            end
+
+            if not isHeader then
+                if not VoiceOver.QuestOverlayUI.questPlayButtons[questId] then
+                    VoiceOver.QuestOverlayUI:CreatePlayButton(questId)
+                    table.insert(VoiceOver.QuestOverlayUI.displayedButtons, VoiceOver.QuestOverlayUI.questPlayButtons[questId])
+                end
+            end
+        end
+    end
+end
+
+---Owned, usable items the tracker shows buttons for, in button order. Reads bags, never frames.
+---@param quest TrackerQuest
+---@param complete number @0 if the quest is not complete, 1 if the quest is complete, -1 if the quest is failed
+---@return ItemId[] usableQuestItems
+---@return ItemId? nativeItemId Blizzard's quest item, even when not owned. Its button skips the database item-class check.
+function TrackerUtils.GetQuestItemIds(quest, complete)
+    local usableQuestItems = {}
+    local nativeItemId
+    local questComplete = complete == 1 or quest.isComplete == true
+
+    -- Blizzard identifies the primary quest action even when neither the quest nor item is in QuestieDB.
+    -- It skips only the button's database item-class check. It must still be owned like other candidates:
+    -- a primary button that fails to set up stops the rest, so an unowned native item would hide owned database items.
+    if GetQuestLogSpecialItemInfo then
+        local index = QuestieCompat.GetQuestLogIndexByID(quest.Id)
+        if index and index > 0 then
+            local link, _, _, showWhenComplete = GetQuestLogSpecialItemInfo(index)
+            nativeItemId = link and tonumber(link:match("item:(%d+)"))
+            if nativeItemId and (not questComplete or showWhenComplete) and GetItemCount(nativeItemId) > 0 then
+                tinsert(usableQuestItems, nativeItemId)
+            end
+        end
+    end
+
+    local function AddDatabaseItem(itemId)
+        if not questComplete and itemId and not tContains(usableQuestItems, itemId)
+            and GetItemCount(itemId) > 0 and TrackerUtils:IsQuestItemUsable(itemId) then
+            tinsert(usableQuestItems, itemId)
+        end
+    end
+
+    AddDatabaseItem(quest.sourceItemId)
+    for _, itemId in pairs(quest.requiredSourceItems or {}) do
+        AddDatabaseItem(itemId)
+    end
+    for _, objective in pairs(quest.ObjectiveData) do
+        if objective.Type == "item" then
+            AddDatabaseItem(objective.Id)
+        end
+    end
+
+    return usableQuestItems, nativeItemId
+end
+
+---@param quest TrackerQuest @The quest to add the quest item buttons for
+---@param complete number @0 if the quest is not complete, 1 if the quest is complete, -1 if the quest is failed
+---@param line table @The line to add the quest item buttons to
+---@param questItemButtonSize number @The size of the quest item buttons
+---@param trackerQuestFrame table @The tracker quest frame
+---@param isMinimizable boolean @true if the quest is minimizable
+---@param rePositionLine function @Callback function to reposition the line
+---@return boolean @true if the quest item buttons were added successfully, false if the tracker should stop populating
+function TrackerUtils.AddQuestItemButtons(quest, complete, line, questItemButtonSize, trackerQuestFrame, isMinimizable, rePositionLine)
+    local usableQuestItems, nativeItemId = TrackerUtils.GetQuestItemIds(quest, complete)
+    if #usableQuestItems > 0 then
+        -- Get button from buttonPool
+        local button = TrackerLinePool.GetNextItemButton()
+        if not button then
+            return false -- stop populating the tracker
+        end
+
+        local questId = quest.Id
+
+        local primaryButtonAdded = button:SetItem(usableQuestItems[1], questId, questItemButtonSize, usableQuestItems[1] == nativeItemId)
+
+        -- Setup button and set attributes
+        if primaryButtonAdded then
+            local height = 0
+            local frame = line
+            while frame and frame ~= trackerQuestFrame do
+                local _, parent, _, _, yOff = frame:GetPoint()
+                height = height - (frame:GetHeight() - yOff)
+                frame = parent
+            end
+
+            -- If the Quest is minimized show the Expand Quest button
+            if Questie.db.char.collapsedQuests[questId] then
+                if Questie.db.profile.collapseCompletedQuests and isMinimizable then
+                    line.expandQuest:Hide()
+                else
+                    line.expandQuest:Show()
+                end
+            else
+                line.expandQuest:Hide()
+            end
+
+            -- Attach button to Quest Title linePool
+            button:ClearAllPoints()
+            button:SetPoint("TOPLEFT", line, "TOPLEFT", TrackerLayout.GetMargins().itemButtonLeft, 1)
+            button:SetParent(line)
+            button:Show()
+
+            -- If the Quest Zone or Quest is minimized then set UIParent and hide buttons since the buttons are normally attached to the Quest frame.
+            -- If buttons are left attached to the Quest frame and if the Tracker frame is hidden in combat, then it would also try and hide the
+            -- buttons which you can't do in combat. This helps avoid violating the Blizzard SecureActionButtonTemplate restrictions relating to combat.
+            if Questie.db.char.collapsedZones[line.expandZone.zoneId] or Questie.db.char.collapsedQuests[questId] then
+                button:SetParent(UIParent)
+                button:Hide()
+            end
+
+            if #usableQuestItems > 1 then
+                local secondaryButton = TrackerLinePool.GetNextItemButton()
+                if not secondaryButton then
+                    return false -- stop populating the tracker
+                end
+
+                -- We add the altButton to be able to position things correctly in QuestieTracker.lua
+                line.altButton = secondaryButton
+
+                -- TODO: Handle more than 2 buttons if required
+                local secondaryButtonAdded = secondaryButton:SetItem(usableQuestItems[2], questId, questItemButtonSize, usableQuestItems[2] == nativeItemId)
+
+                if secondaryButtonAdded then
+                    height = 0
+                    frame = line
+
+                    while frame and frame ~= trackerQuestFrame do
+                        local _, parent, _, _, yOff = frame:GetPoint()
+                        height = height - (frame:GetHeight() - yOff)
+                        frame = parent
+                    end
+
+                    rePositionLine()
+
+                    -- Attach button to Quest Title linePool
+                    secondaryButton:ClearAllPoints()
+                    secondaryButton:SetPoint("TOPLEFT", line, "TOPLEFT", TrackerLayout.GetMargins().quest, 1)
+                    secondaryButton:SetParent(line)
+                    secondaryButton:Show()
+
+                    if Questie.db.char.collapsedZones[line.expandZone.zoneId] or Questie.db.char.collapsedQuests[questId] then
+                        secondaryButton:SetParent(UIParent)
+                        secondaryButton:Hide()
+                    end
+                end
+            end
+        else
+            -- Show button when primary button was not added (e.g. the requiredSourceItems are not in the bag yet)
+            line.expandQuest:Show()
+        end
+    elseif (Questie.db.profile.collapseCompletedQuests and isMinimizable) then
+        -- Hide button if quest complete or failed
+        line.expandQuest:Hide()
+    else
+        line.expandQuest:Show()
+    end
+
+    return true
+end
+
+---@return boolean @true if the Tracker tracks a quest, false if not
+function TrackerUtils.HasQuest()
+    local hasQuest
+
+    if (QuestieTracker.GetNumTrackedQuests() == 0) then
+        if Expansions.Current >= Expansions.Wotlk then
+            if (not next(AchievementTracking.GetTrackedIds())) then
+                hasQuest = false
+            else
+                hasQuest = true
+            end
+        else
+            hasQuest = false
+        end
+    else
+        if not Questie.db.profile.trackerShowCompleteQuests then
+            local isTrackingIncompleteQuest = false
+            for _, quest in pairs(TrackerData.GetQuests()) do
+                if QuestieTracker.IsTrackedByQuestie(quest.Id)
+                    and ((quest:IsComplete() ~= 1 and not quest.isComplete) or quest.trackTimedQuest) then
+                    isTrackingIncompleteQuest = true
+                    break
+                end
+            end
+
+            -- This hides the Tracker when all tracked Quests are complete
+            if (not isTrackingIncompleteQuest) then
+                hasQuest = false
+            else
+                hasQuest = true
+            end
+        else
+            hasQuest = true
+        end
+    end
+
+    -- Recipes whose data is not loaded yet are not shown, so only the shown ones keep the tracker visible
+    if (not hasQuest) and TrackerRecipes.HasShownRecipes() then
+        hasQuest = true
+    end
+
+    Questie.Debug(Questie.DEBUG_SPAM, "[TrackerUtils.HasQuest] - ", hasQuest)
+    return hasQuest
+end

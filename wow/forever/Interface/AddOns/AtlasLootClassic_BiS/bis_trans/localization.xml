@@ -1,0 +1,12 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/"   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"   xsi:schemaLocation="http://www.blizzard.com/wow/ui/">
+    <Script file="chinese.lua"/>
+    <Script file="espa.lua"/>
+    <Script file="french.lua"/>
+    <Script file="german.lua"/>
+    <Script file="ita.lua"/>
+    <Script file="korean.lua"/>
+    <Script file="mex.lua"/>
+    <Script file="port.lua"/>
+    <Script file="rus.lua"/>
+    <Script file="taiw.lua"/>
+</Ui>

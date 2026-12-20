@@ -1,0 +1,57 @@
+## Interface: 16001
+## Title: GearQuest Forever
+## Notes: Leveling gear upgrades for WoW Forever - click a slot, pick a hunt, track it in the log.
+## Notes-frFR: Améliorations d'équipement pour monter de niveau sur WoW Forever : cliquez sur un emplacement, choisissez une traque, suivez-la dans le journal.
+## Author: Henrik8210
+## Version: 1.4.8
+## IconTexture: Interface\AddOns\GearQuestForever\Art\GearQuest-Icon
+## X-Curse-Project-ID: 1698950
+## SavedVariables: GearQuestForeverDB
+## SavedVariablesPerCharacter: GearQuestForeverCharDB
+## OptionalDeps: LibDBIcon-1.0, LibDataBroker-1.1, LibStub
+
+Locales/Locale.lua
+Locales/Zones.lua
+Core.lua
+Spec.lua
+CustomSpec.lua
+Preview.lua
+Equip.lua
+Data.lua
+Enchant.lua
+_generated/StatWeights.generated.lua
+_generated/ScoringWeights.generated.lua
+_generated/CraftSkills.generated.lua
+_generated/CraftRecipes.generated.lua
+_generated/Data.ForeverAudit.generated.lua
+_generated/Data.ScoredStats.generated.lua
+_generated/Data.Coordinates.generated.lua
+_generated/Data.QuestFaction.generated.lua
+_generated/Data.VendorSide.generated.lua
+_generated/Data.DropFaction.generated.lua
+_generated/Data.HuntFacts.generated.lua
+_generated/Data.InstanceQuests.generated.lua
+_generated/Data.ForeverNew.generated.lua
+_generated/Data.ForeverBis.generated.lua
+_generated/Data.Unconfirmed.generated.lua
+_generated/Data.MobDrops.generated.lua
+_generated/Data.WorldDropOpenChance.generated.lua
+Map.lua
+Pins.lua
+DataAdapter.lua
+Catalog.lua
+Compare.lua
+Indicator.lua
+Log.lua
+Orders.lua
+TooltipsPanel.lua
+MobDrop.lua
+PortraitGuide.lua
+Gamepad.lua
+Toast.lua
+Tracker.lua
+Guide.lua
+Popup.lua
+PaperDoll.lua
+Minimap.lua
+Commands.lua

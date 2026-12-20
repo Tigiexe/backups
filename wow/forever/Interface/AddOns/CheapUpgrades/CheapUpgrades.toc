@@ -1,0 +1,57 @@
+## Interface: 16001
+## Title: Cheap Upgrades
+## Notes: Finds the cheapest gear upgrades for your spec on the auction house, and marks upgrades in your bags and quest rewards.
+## Notes-deDE: Findet die günstigsten Ausrüstungsverbesserungen für deine Spezialisierung im Auktionshaus und markiert Verbesserungen in deinen Taschen und Questbelohnungen.
+## Notes-frFR: Trouve les améliorations d'équipement les moins chères pour votre spécialisation à l'hôtel des ventes, et marque les améliorations dans vos sacs et les récompenses de quête.
+## Notes-esES: Encuentra las mejoras de equipo más baratas para tu especialización en la casa de subastas, y marca las mejoras en tus bolsas y recompensas de misión.
+## Notes-esMX: Encuentra las mejoras de equipo más baratas para tu especialización en la casa de subastas, y marca las mejoras en tus bolsas y recompensas de misión.
+## Notes-ruRU: Находит самые дешевые улучшения экипировки для вашего спека на аукционе и отмечает улучшения в сумках и наградах за задания.
+## Notes-ptBR: Encontra as melhorias de equipamento mais baratas para sua especialização na casa de leilões, e marca melhorias nas bolsas e recompensas de missão.
+## Notes-ptPT: Encontra as melhorias de equipamento mais baratas para sua especialização na casa de leilões, e marca melhorias nas bolsas e recompensas de missão.
+## Notes-koKR: 경매장에서 내 전문화에 가장 저렴한 장비 업그레이드를 찾아 주고, 가방과 퀘스트 보상의 업그레이드를 표시합니다.
+## Notes-zhCN: 在拍卖行为你的专精找到最便宜的装备提升，并标出背包和任务奖励中的提升。
+## Notes-zhTW: 在拍賣場為你的專精找到最便宜的裝備提升，並標出背包和任務獎勵中的提升。
+## IconTexture: Interface\AddOns\CheapUpgrades\Media\logo
+## Author: KanIkkeKodeUI
+## Version: 0.18.23
+## X-License: All Rights Reserved
+## OptionalDeps: Pawn, ForeverLevelingBiS, BagBrother, Bagnon, EllesmereUIBags
+## SavedVariables: CheapUpgradesDB
+## SavedVariablesPerCharacter: CheapUpgradesCharDB
+## AddonCompartmentFunc: CheapUpgrades_OnAddonCompartmentClick
+## AddonCompartmentFuncOnEnter: CheapUpgrades_OnAddonCompartmentEnter
+## AddonCompartmentFuncOnLeave: CheapUpgrades_OnAddonCompartmentLeave
+
+Locales.lua
+Locales\deDE.lua
+Locales\frFR.lua
+Locales\esES.lua
+Locales\ruRU.lua
+Locales\ptBR.lua
+Locales\koKR.lua
+Locales\zhCN.lua
+Locales\zhTW.lua
+Scoring.lua
+TalentData.lua
+LevellingData.lua
+PureSimData.lua
+QuestingData.lua
+ProcData.lua
+SuffixData.lua
+ClassData.lua
+Engine.lua
+WeaponRules.lua
+History.lua
+Scanner.lua
+Prices.lua
+UI.lua
+Tooltip.lua
+Bags.lua
+Quest.lua
+PawnLink.lua
+FLBLink.lua
+Talents.lua
+Profiles.lua
+Core.lua
+Reasons.lua
+Options.lua

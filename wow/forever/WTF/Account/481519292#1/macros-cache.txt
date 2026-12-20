@@ -1,0 +1,16 @@
+VER 3 0000000000000002 "ForeverFish Cast" "134400"
+/cast Fishing
+END
+VER 3 0000000000000003 "ForeverFish Lure" "134400"
+/use 1 11
+/use 16
+END
+VER 3 0000000000000001 "RXPTargeting" "Ability_eyeoftheowl"
+/targetexact Herak the Pillager
+/targetexact Galak Centaur
+/targetexact Galak Outrunner
+/targetexact Prairie Wolf Alpha
+/targetexact Flatland Prowler
+/tm !7
+/targetlasttarget [dead]
+END

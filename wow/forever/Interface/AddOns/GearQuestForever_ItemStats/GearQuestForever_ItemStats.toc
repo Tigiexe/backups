@@ -1,0 +1,11 @@
+## Interface: 16001
+## Title: GearQuest Forever: Item Stats
+## Notes: Item stats for custom specs. GearQuest Forever loads this the first time a custom spec is scored.
+## Author: Henrik8210
+## Version: 1.4.8
+## IconTexture: Interface\AddOns\GearQuestForever\Art\GearQuest-Icon
+## LoadOnDemand: 1
+## Dependencies: GearQuestForever
+## RequiredDeps: GearQuestForever
+
+Data.ItemStats.generated.lua

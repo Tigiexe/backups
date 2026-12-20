@@ -1,7 +1,7 @@
-# backup.ps1 - runs every part's backup (osu, windows, tablet).
+# backup.ps1 - runs every part's backup (osu, windows, tablet, wow).
 # Double-click backup.cmd, then commit and push.
 
-$Parts = "osu", "windows", "tablet"
+$Parts = "osu", "windows", "tablet", "wow"
 $failed = @()
 
 foreach ($p in $Parts) {
